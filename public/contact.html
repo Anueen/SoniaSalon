@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonia's Beauty Salon & Spa</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+    <!-- LUXURY BRAND PRELOADER -->
+    <div id="loader-wrapper">
+        <div class="loader-content">
+            <!-- Your beautiful white logo -->
+            <div class="logo-container">
+                <img src="assets/image/logowehite.webp" alt="Sonia's Salon" class="loader-logo-img">
+                <div class="logo-glow"></div>
+            </div>
+
+            <!-- Elegant Progress Text -->
+            <div class="loader-status">
+                <span class="loader-brand">SONIA'S</span>
+                <div class="loader-line-container">
+                    <div class="loader-line-fill"></div>
+                </div>
+                <span class="loader-msg">Preparing Your Beauty Experience</span>
+            </div>
+        </div>
+    </div>
+    <header class="luxury-header">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="/assets/image/icon.webp" alt="Sonia's Logo" class="logo-img">
+                <div class="brand-text ms-3">
+                    <span class="brand-name">SONIA’S</span>
+                    <span class="brand-sub">Beauty Salon & Spa</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav d-none d-lg-flex align-items-center">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/about">About</a>
+
+                <a class="nav-link active" href="/contact">Contact</a>
+                <a href="/book-now" class="btn booknow-btn ms-4">Book Now</a>
+            </nav>
+
+            <!-- THE FIX: Single Hamburger Button -->
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-overlay" id="mobileOverlay">
+            <ul class="mobile-nav-list">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/book-now" class="btn booknow-btn">Book Now</a></li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <!-- 1. CONTACT HERO (Friendly Service Video) -->
+        <section class="contact-hero">
+            <div class="video-container">
+                <video autoplay muted loop playsinline class="contact-bg-video">
+                    <source src="assets/contact_us.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay-dark"></div>
+            </div>
+
+            <div class="container hero-text-box">
+                <h1 class="display-2 font-playfair animate-fadeUp">Get In Touch</h1>
+                <p class="hero-tag animate-fadeUp delay-1">WE ARE HERE TO ASSIST YOU</p>
+            </div>
+        </section>
+
+        <!-- 2. CONTACT CONTENT GRID -->
+        <section class="contact-grid-sec py-5">
+            <div class="container py-5">
+                <div class="row g-5">
+
+                    <!-- LEFT: EMAIL US FORM -->
+                    <div class="col-lg-7 animate-on-scroll">
+                        <div class="contact-form-container">
+                            <h2 class="font-playfair mb-4 text-rose">Email Us</h2>
+                            <form id="contactForm" class="lux-form">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <label class="form-label-lux">Your Name *</label>
+                                        <input type="text" class="lux-input-field" placeholder="John Doe" required>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <label class="form-label-lux">Your E-mail address *</label>
+                                        <input type="email" class="lux-input-field" placeholder="john@example.com"
+                                            required>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label-lux">Your Phone Number *</label>
+                                    <input type="tel" class="lux-input-field" placeholder="+1 (431) 000-0000" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label-lux">Message *</label>
+                                    <textarea class="lux-input-field" rows="5"
+                                        placeholder="How can we help you?"></textarea>
+                                </div>
+
+                                <!-- CAPTCHA SECTION -->
+                                <div class="captcha-box mb-4">
+                                    <label class="form-label-lux">Enter Captcha</label>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="captcha-code" id="captchaCode">4 J 9 R 2</div>
+                                        <input type="text" class="lux-input-field" placeholder="Type code here"
+                                            style="max-width: 150px;">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-premium w-100">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: FIND US INFO -->
+                    <div class="col-lg-5 animate-on-scroll">
+                        <div class="contact-info-card">
+                            <h2 class="font-playfair mb-4 text-rose">Find us quickly</h2>
+
+                            <div class="info-item mb-4">
+                                <i class="bi bi-geo-alt text-rose fs-4 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Our Location</h6>
+                                    <p class="text-gray">205 Lucas Ave #122, Winnipeg, <br>MB R2R 2S9, Canada</p>
+                                    <a href="https://maps.app.goo.gl/xa91EKGfYVrJAqqn8" target="_blank"
+                                        class="small text-rose text-decoration-none">Google Map Location →</a>
+                                </div>
+                            </div>
+
+                            <div class="info-item mb-4">
+                                <i class="bi bi-telephone text-rose fs-4 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Call Us</h6>
+                                    <p class="text-gray">+1 431-977-1222</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item mb-5">
+                                <i class="bi bi-envelope text-rose fs-4 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Email Us</h6>
+                                    <p class="text-gray">soniasbeautysalon.Winnipeg@gmail.com</p>
+                                </div>
+                            </div>
+
+                            <!-- WORKING HOURS TABLE -->
+                            <div class="working-hours-box">
+                                <h5 class="font-playfair mb-3">Working Days/Hours</h5>
+                                <table class="table table-dark table-borderless hours-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Day</th>
+                                            <th>Open</th>
+                                            <th>Close</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-rose">7 Days a Week</td>
+                                            <td>10:00 AM</td>
+                                            <td>8:00 PM</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- 3. GOOGLE MAP IFRAME -->
+        <section class="map-section">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2567.6354645624306!2d-97.22615669999999!3d49.943180999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x52ea734b38afb303%3A0x5c546bf006237f3e!2sSonia&#39;s%20Beauty%20Salon%20and%20Spa!5e0!3m2!1sen!2sin!4v1777553957981!5m2!1sen!2sin"
+                width="100%" height="450" style="border:0; " allowfullscreen="" loading="lazy"></iframe>
+        </section>
+    </main>
+
+    <footer class="luxury-footer">
+        <div class="container">
+            <div class="row gy-5">
+
+                <!-- Column 1: Brand & Social -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-info">
+                        <h3 class="footer-logo font-playfair">SONIA'S</h3>
+                        <p class="footer-bio">
+                            A sanctuary of elegance in Winnipeg. We specialize in precision grooming and high-end beauty
+                            treatments for men and women.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="https://wa.me/14319771222" class="wa-footer-btn">
+                                <i class="bi bi-whatsapp"></i> Chat with Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="col-lg-2 col-md-6 ps-lg-5">
+                    <h6 class="footer-title">Explore</h6>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/book-us">Book Online</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Working Hours -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-title">Salon Hours</h6>
+                    <ul class="footer-hours">
+                        <li><span>Mon - Sun:</span> <span>10:00 AM - 8:00 PM</span></li>
+                        <li class="text-rose mt-2">Open 7 Days a Week</li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Info (Winnipeg Address) -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-title">Visit Us</h6>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <i class="bi bi-geo-alt"></i>
+                            <span>205 Lucas Ave #122, <br>Winnipeg, MB R2R 2S9</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-envelope"></i>
+                            <a href="mailto:soniasbeautysalon.Winnipeg@gmail.com">Email Us</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone"></i>
+                            <a href="tel:+14319771222">+1 431-977-1222</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2024 Sonia's Beauty Salon & Spa. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                        <img src="assets/image/logowehite.webp" alt="Sonia's Logo Small"
+                            style="height: 40px; opacity: 0.5;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="/assets/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,580 @@
+/* ========================================= */
+/* 1. BRAND VARIABLES & CORE RESET           */
+/* ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1a1a1a;
+    --rose-gold: #b76e79;
+    --accent: #d4a574;
+    --text: #2a2a2a;
+    --light-text: #888;
+    --border: #f0f0f0;
+    --bg-gray: #f8f8f8;
+    --white: #ffffff;
+    --success: #6b9b6b;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-cormorant {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* ========================================= */
+/* 2. LUXURY PRELOADER (100% Brand Focus)    */
+/* ========================================= */
+#loader-wrapper {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s cubic-bezier(0.7, 0, 0.3, 1), visibility 0.8s;
+}
+
+.loader-content {
+    text-align: center;
+    position: relative;
+}
+
+.loader-logo-img {
+    width: 160px;
+    height: auto;
+    position: relative;
+    z-index: 2;
+    animation: logoBreathe 3s infinite ease-in-out;
+}
+
+.logo-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(183, 110, 121, 0.35) 0%, transparent 70%);
+    z-index: 1;
+    animation: glowPulse 3s infinite ease-in-out;
+}
+
+.loader-status {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.loader-brand {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    letter-spacing: 8px;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.loader-line-container {
+    width: 120px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.loader-line-fill {
+    position: absolute;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--rose-gold);
+    animation: lineLoading 2s infinite;
+}
+
+@keyframes logoBreathe {
+
+    0%,
+    100% {
+        transform: scale(0.97);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.03);
+        opacity: 1;
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes lineLoading {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* ========================================= */
+/* 3. DESKTOP LAYOUT STRUCTURE               */
+/* ========================================= */
+.container-main {
+    display: flex;
+    min-height: 100vh;
+}
+
+.left-panel {
+    flex: 1;
+    padding: 0;
+}
+
+.right-panel {
+    width: 420px;
+    background-color: var(--bg-gray);
+    border-left: 1px solid var(--border);
+    padding: 60px 40px;
+    position: relative;
+    display: block;
+    /* Desktop only check below */
+}
+
+.content-wrapper {
+    padding: 60px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ========================================= */
+/* 4. HEADER & COMPONENTS                    */
+/* ========================================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    margin-bottom: 50px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.step-badge {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--light-text);
+}
+
+.close-btn {
+    background: #fff;
+    border: 1px solid var(--border);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
+    background: var(--bg-gray);
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    line-height: 1.1;
+    margin-bottom: 40px;
+}
+
+/* Category Scroll */
+.category-wrapper {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+    scrollbar-width: none;
+}
+
+.cat-pill {
+    padding: 12px 28px;
+    border-radius: 50px;
+    background: #fff;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.cat-pill.active {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Service Item */
+.service-item {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.service-item:hover {
+    border-color: var(--rose-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.service-item.added {
+    border-left: 6px solid var(--rose-gold);
+    background: #fffcfc;
+    border-color: var(--border);
+}
+
+/* Staff Grid */
+.staff-card {
+    padding: 35px;
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    background: #fff;
+    height: 100%;
+}
+
+.staff-card.selected {
+    border-color: var(--primary);
+    background: #fafafa;
+}
+
+.staff-img-small {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 2px solid var(--rose-gold);
+    padding: 3px;
+}
+
+/* Calendar & Time */
+.calendar-lux {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 20px;
+}
+
+.cal-day {
+    min-width: 80px;
+    padding: 25px 10px;
+    border: 1px solid var(--border);
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.cal-day.selected {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+.time-flex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 12px;
+}
+
+.time-pill {
+    padding: 18px;
+    border: 1px solid var(--border);
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.time-pill.selected {
+    background: #000;
+    color: #fff;
+}
+
+/* ========================================= */
+/* 5. SUMMARY CARD (Desktop Sidebar)         */
+/* ========================================= */
+.summary-card {
+    background: var(--white);
+    padding: 40px;
+    position: sticky;
+    top: 60px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+}
+
+.summary-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.summary-specialist {
+    color: var(--rose-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.cart-list {
+    margin: 30px 0;
+    min-height: 120px;
+}
+
+.divider-lux {
+    height: 1px;
+    background: var(--border);
+    margin: 25px 0;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--accent);
+    padding-top: 10px;
+}
+
+.duration-tag {
+    display: inline-block;
+    padding: 6px 15px;
+    background: #f0f0f0;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.btn-book-lux {
+    width: 100%;
+    padding: 22px;
+    background: #000;
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 35px;
+    transition: 0.4s;
+}
+
+.btn-book-lux:disabled {
+    background: #eee;
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.btn-book-lux:hover:not(:disabled) {
+    background: var(--rose-gold);
+}
+
+/* ========================================= */
+/* 6. MOBILE LOGIC (Breakpoints)             */
+/* ========================================= */
+
+/* --- MOBILE & TABLET (Max 991px) --- */
+@media (max-width: 991px) {
+    .container-main {
+        flex-direction: column;
+    }
+
+    .right-panel {
+        display: none !important;
+        /* STRICT HIDE SIDEBAR */
+    }
+
+    .left-panel {
+        width: 100%;
+        padding-bottom: 120px;
+        /* Space for the floating bar */
+    }
+
+    .content-wrapper {
+        padding: 40px 25px;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+    }
+
+    .calendar-lux {
+        gap: 8px;
+    }
+
+    .cal-day {
+        min-width: 70px;
+        padding: 18px 5px;
+    }
+
+    /* Floating Mobile Bottom Bar */
+    .mobile-cart-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        padding: 20px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+        z-index: 2000;
+        border-top: 1px solid var(--border);
+    }
+
+    .btn-book-lux-sm {
+        background: #000;
+        color: #fff;
+        border: none;
+        padding: 15px 30px;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    .btn-book-lux-sm:disabled {
+        background: #eee;
+        color: #aaa;
+    }
+
+    /* The Drawer / Slide-up Overlay */
+    .mobile-summary-overlay {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 75vh;
+        background: #fff;
+        z-index: 3000;
+        border-radius: 30px 30px 0 0;
+        box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.25);
+        transform: translateY(100%);
+        transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        padding: 30px;
+        overflow-y: auto;
+    }
+
+    .mobile-summary-overlay.open {
+        transform: translateY(0);
+    }
+
+    .pull-bar {
+        width: 50px;
+        height: 5px;
+        background: #ddd;
+        border-radius: 10px;
+        margin: -10px auto 20px;
+    }
+}
+
+/* --- DESKTOP (Min 992px) --- */
+@media (min-width: 992px) {
+    .mobile-cart-bar {
+        display: none !important;
+    }
+
+    .mobile-summary-overlay {
+        display: none !important;
+    }
+}
+
+/* ========================================= */
+/* 7. FORM & UTILITY                         */
+/* ========================================= */
+.lux-input {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    outline: none;
+    transition: 0.3s;
+    font-size: 1rem;
+}
+
+.lux-input:focus {
+    border-color: var(--rose-gold);
+    background: #fdfdfd;
+}
+
+.d-none {
+    display: none !important;
+}
+
+.active-view {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

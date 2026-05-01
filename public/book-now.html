@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Experience | Sonia's Salon & Spa</title>
+
+    <!-- External Links -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/booking-style.css">
+</head>
+
+<body>
+
+    <!-- 1. LUXURY PRELOADER (Uses your white logo) -->
+    <div id="loader-wrapper" class="loader-wrapper">
+        <div class="loader-content">
+            <div class="logo-container">
+                <img src="assets/image/logowehite.webp" alt="Sonia's Salon" class="loader-logo-img">
+                <div class="logo-glow"></div>
+            </div>
+            <div class="loader-status">
+                <span class="loader-brand">SONIA'S</span>
+                <div class="loader-line-container">
+                    <div class="loader-line-fill"></div>
+                </div>
+                <span class="loader-msg">Preparing Your Beauty Experience</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MAIN CONTAINER -->
+    <div class="container-main">
+
+        <!-- LEFT PANEL: INTERACTION (Services, Staff, Time, Details) -->
+        <div class="left-panel">
+
+            <!-- HEADER (Sticky on Mobile) -->
+            <div class="header">
+                <div class="logo font-playfair">Sonia's Salon</div>
+                <div class="step-badge">Step <span id="current-step-num">1</span> of 4</div>
+                <button class="close-btn" onclick="window.location.href='/'">✕</button>
+            </div>
+
+            <div class="content-wrapper">
+                <!-- STEP 1: SERVICES -->
+                <div id="step-1" class="step-view active-view">
+                    <h2 class="section-title font-playfair">Curate Your<br>Services</h2>
+                    <div class="category-wrapper" id="catNav">
+                        <!-- Categories like Nails, Wax, Add-on injected here -->
+                    </div>
+                    <div class="service-grid" id="services-list">
+                        <!-- Services injected here -->
+                    </div>
+                </div>
+
+                <!-- STEP 2: STAFF (Filtred based on services) -->
+                <div id="step-2" class="step-view d-none">
+                    <button class="btn-back-lux" onclick="goToStep(1)">← Back to Services</button>
+                    <h2 class="section-title font-playfair">Select Your<br>Specialist</h2>
+                    <div class="staff-grid row g-3" id="staff-list">
+                        <!-- Staff injected here -->
+                    </div>
+                    <p class="staff-note mt-4" id="staff-note" style="display:none;">
+                        💡 Some specialists are unavailable for the selected combination of services.
+                    </p>
+                </div>
+
+                <!-- STEP 3: DATE & TIME -->
+                <div id="step-3" class="step-view d-none">
+                    <button class="btn-back-lux" onclick="goToStep(2)">← Back to Specialist</button>
+                    <h2 class="section-title font-playfair">Find Your<br>Perfect Time</h2>
+                    <div class="calendar-lux" id="calendar">
+                        <!-- 14-day calendar injected here -->
+                    </div>
+                    <h6 class="time-header text-uppercase mt-4">Available Slots</h6>
+                    <div class="time-flex-grid" id="time-slots">
+                        <!-- Time pills injected here -->
+                    </div>
+                </div>
+
+                <!-- STEP 4: CONTACT DETAILS -->
+                <div id="step-4" class="step-view d-none">
+                    <button class="btn-back-lux" onclick="goToStep(3)">← Back to Time</button>
+                    <h2 class="section-title font-playfair">Finalize Your<br>Reservation</h2>
+                    <div class="contact-form-lux">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label-lux">First Name</label>
+                                <input type="text" id="fname" class="lux-input" placeholder="e.g. John">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-lux">Last Name</label>
+                                <input type="text" id="lname" class="lux-input" placeholder="e.g. Doe">
+                            </div>
+                            <div class="col-md-12 mt-3">
+                                <label class="form-label-lux">Email Address</label>
+                                <input type="email" id="email" class="lux-input" placeholder="you@example.com">
+                            </div>
+                            <div class="col-md-12 mt-3">
+                                <label class="form-label-lux">Phone Number</label>
+                                <input type="tel" id="phone" class="lux-input" placeholder="+1 (431) 000-0000">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: DESKTOP SUMMARY (Hidden on Mobile) -->
+        <div class="right-panel">
+            <div class="summary-card">
+                <div class="summary-header">
+                    <h3 class="summary-title font-playfair">Your Booking</h3>
+                    <p class="summary-specialist" id="cart-staff-name">Any Specialist</p>
+                </div>
+
+                <div class="cart-list" id="cart-items">
+                    <div class="empty-state">No services selected</div>
+                </div>
+
+                <div class="divider-lux"></div>
+
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">CA$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (13%)</span>
+                        <span id="cart-tax">CA$0.00</span>
+                    </div>
+                    <div class="total-row mt-3">
+                        <span>Total</span>
+                        <span class="total-amount" id="cart-total">CA$0.00</span>
+                    </div>
+                </div>
+
+                <div class="duration-tag mt-3" id="cart-time">Duration: 0 min</div>
+
+                <button id="nextBtn" class="btn-book-lux" onclick="handleMainAction()" disabled>
+                    Continue
+                </button>
+            </div>
+            <p class="footer-note text-center mt-4">✨ Sonia's Beauty & Grooming Excellence ✨</p>
+        </div>
+
+    </div>
+
+    <!-- 3. MOBILE FLOATING CART (Hidden on Desktop) -->
+    <div class="mobile-cart-bar d-lg-none" id="mobileCartBar">
+        <div class="d-flex justify-content-between align-items-center w-100">
+            <div class="mobile-cart-info" onclick="toggleMobileSummary()">
+                <div class="fw-bold" id="mobile-cart-total">CA$0.00</div>
+                <div class="small text-muted" id="mobile-cart-time-display">0 min</div>
+            </div>
+            <button class="btn-book-lux-sm" id="mobileNextBtn" onclick="handleMainAction()" disabled>
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. MOBILE SUMMARY DRAWER (Slides up) -->
+    <div class="mobile-summary-overlay d-lg-none" id="mobileSummaryOverlay">
+        <div class="overlay-header">
+            <div class="pull-bar" onclick="toggleMobileSummary()"></div>
+            <div class="d-flex justify-content-between align-items-center p-3">
+                <h5 class="fw-bold mb-0">Your Booking</h5>
+                <button class="btn-close" onclick="toggleMobileSummary()"></button>
+            </div>
+        </div>
+        <div class="overlay-body p-4">
+            <div id="mobile-cart-items-list"></div>
+            <div class="divider-lux"></div>
+            <div id="mobile-calculations-area"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/booking-logic.js"></script>
+</body>
+
+</html>

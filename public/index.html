@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonia's Beauty Salon & Spa</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+    <!-- LUXURY BRAND PRELOADER -->
+    <div id="loader-wrapper">
+        <div class="loader-content">
+            <!-- Your beautiful white logo -->
+            <div class="logo-container">
+                <img src="assets/image/logowehite.webp" alt="Sonia's Salon" class="loader-logo-img">
+                <div class="logo-glow"></div>
+            </div>
+
+            <!-- Elegant Progress Text -->
+            <div class="loader-status">
+                <span class="loader-brand">SONIA'S</span>
+                <div class="loader-line-container">
+                    <div class="loader-line-fill"></div>
+                </div>
+                <span class="loader-msg">Preparing Your Beauty Experience</span>
+            </div>
+        </div>
+    </div>
+    <header class="luxury-header">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="/assets/image/icon.webp" alt="Sonia's Logo" class="logo-img">
+                <div class="brand-text ms-3">
+                    <span class="brand-name">SONIA’S</span>
+                    <span class="brand-sub">Beauty Salon & Spa</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav d-none d-lg-flex align-items-center">
+                <a class="nav-link active" href="/">Home</a>
+                <a class="nav-link" href="/about">About</a>
+
+                <a class="nav-link" href="/contact">Contact</a>
+                <a href="/book-now" class="btn booknow-btn ms-4">Book Now</a>
+            </nav>
+
+            <!-- THE FIX: Single Hamburger Button -->
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-overlay" id="mobileOverlay">
+            <ul class="mobile-nav-list">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/book-now" class="btn booknow-btn">Book Now</a></li>
+            </ul>
+        </div>
+    </header>
+    <section class="hero-wrap">
+        <!-- Animated Background Image -->
+        <div class="hero-bg-image"></div>
+
+        <!-- Floating Light Effects (Orbs) -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <div class="container">
+            <div class="row min-vh-100 align-items-center justify-content-center">
+                <div class="col-lg-10 text-center">
+
+                    <div class="hero-content">
+                        <span class="hero-tag animate-item">Premium Salon & Spa</span>
+
+                        <h1 class="hero-title shimmer-text animate-item">SONIA’S</h1>
+
+                        <div class="hero-line animate-item"></div>
+
+                        <p class="hero-desc animate-item">
+                            Bespoke grooming and beauty treatments <br class="d-none d-md-block">
+                            crafted for the modern individual.
+                        </p>
+
+
+                        <div class="hero-btns animate-item">
+                            <a href="/book-now" class="btn-premium">
+                                <span>Book Appointment</span>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-down">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-bar"></div>
+        </div>
+    </section>
+    <!-- 2. The Experience Section (Unisex) -->
+    <section class="experience-sec py-5">
+        <div class="container py-5">
+            <div class="row g-4">
+                <!-- For Women -->
+                <div class="col-md-6">
+                    <div class="exp-card animate-on-scroll">
+                        <img src="/assets/image/barbershop-64.avif" alt="Women Services">
+                        <div class="exp-content">
+                            <h3>HER</h3>
+                            <p>Artistry in Hair & Skin</p>
+                            <a href="/services">Discover More</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- For Men -->
+                <div class="col-md-6">
+                    <div class="exp-card animate-on-scroll">
+                        <img src="/assets/image/barbershop-65.avif" alt="Men Services">
+                        <div class="exp-content">
+                            <h3>HIM</h3>
+                            <p>Precision Grooming & Style</p>
+                            <a href="/services">Discover More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="luxury-footer">
+        <div class="container">
+            <div class="row gy-5">
+
+                <!-- Column 1: Brand & Social -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-info">
+                        <h3 class="footer-logo font-playfair">SONIA'S</h3>
+                        <p class="footer-bio">
+                            A sanctuary of elegance in Winnipeg. We specialize in precision grooming and high-end beauty
+                            treatments for men and women.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="https://wa.me/14319771222" class="wa-footer-btn">
+                                <i class="bi bi-whatsapp"></i> Chat with Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="col-lg-2 col-md-6 ps-lg-5">
+                    <h6 class="footer-title">Explore</h6>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/book-us">Book Online</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Working Hours -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-title">Salon Hours</h6>
+                    <ul class="footer-hours">
+                        <li><span>Mon - Sun:</span> <span>10:00 AM - 8:00 PM</span></li>
+                        <li class="text-rose mt-2">Open 7 Days a Week</li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Info (Winnipeg Address) -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-title">Visit Us</h6>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <i class="bi bi-geo-alt"></i>
+                            <span>205 Lucas Ave #122, <br>Winnipeg, MB R2R 2S9</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-envelope"></i>
+                            <a href="mailto:soniasbeautysalon.Winnipeg@gmail.com">Email Us</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone"></i>
+                            <a href="tel:+14319771222">+1 431-977-1222</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2024 Sonia's Beauty Salon & Spa. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                        <img src="assets/image/logowehite.webp" alt="Sonia's Logo Small"
+                            style="height: 40px; opacity: 0.5;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="/assets/js/script.js"></script>
+</body>
+
+</html>
