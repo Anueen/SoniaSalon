@@ -6,184 +6,324 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Your Experience | Sonia's Salon & Spa</title>
 
-    <!-- External Links -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Preconnect for faster loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/booking-style.css">
+
+    <!-- Stripe.js (Required for Payment Authorization) -->
+    <script src="https://js.stripe.com/v3/"></script>
 </head>
 
 <body>
 
-    <!-- 1. LUXURY PRELOADER (Uses your white logo) -->
-    <div id="loader-wrapper" class="loader-wrapper">
-        <div class="loader-content">
-            <div class="logo-container">
-                <img src="assets/image/logowehite.webp" alt="Sonia's Salon" class="loader-logo-img">
-                <div class="logo-glow"></div>
+    <div id="luxuryLoader" class="luxury-loader">
+        <div class="loader-inner">
+            <div class="logo-pulse">
+                <img src="/assets/image/logowehite.webp" alt="Sonia's" class="pulse-logo">
+                <div class="pulse-ring"></div>
             </div>
-            <div class="loader-status">
-                <span class="loader-brand">SONIA'S</span>
-                <div class="loader-line-container">
-                    <div class="loader-line-fill"></div>
+            <div class="loader-text">
+                <span class="brand-name">SONIA'S</span>
+                <div class="loader-bar">
+                    <div class="loader-progress"></div>
                 </div>
-                <span class="loader-msg">Preparing Your Beauty Experience</span>
+                <span class="loader-subtitle">Preparing Your Experience</span>
             </div>
         </div>
-    </div>
+    </div> 
 
-    <!-- 2. MAIN CONTAINER -->
-    <div class="container-main">
+    <!-- APP CONTAINER -->
+    <div class="app-shell">
 
-        <!-- LEFT PANEL: INTERACTION (Services, Staff, Time, Details) -->
-        <div class="left-panel">
+        <!-- LEFT PANEL: INTERACTION -->
+        <main class="interaction-panel">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="brand-logo">
+                    <span class="brand-text">SONIA'S</span>
+                </div>
+                <div class="step-progress">
+                    <span class="step-indicator">
+                        <span class="step-dots">
+                            <i class="dot active"></i>
+                            <i class="dot"></i>
+                            <i class="dot"></i>
+                        </span>
+                        <span class="step-text">STEP <strong id="currentStep">1</strong> OF 3</span>
+                    </span>
+                </div>
+                <button class="close-app" onclick="window.location.href='/'">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </header>
 
-            <!-- HEADER (Sticky on Mobile) -->
-            <div class="header">
-                <div class="logo font-playfair">Sonia's Salon</div>
-                <div class="step-badge">Step <span id="current-step-num">1</span> of 4</div>
-                <button class="close-btn" onclick="window.location.href='/'">✕</button>
+            <!-- Scrollable Content -->
+            <div class="scroll-stage">
+                <div class="content-container">
+
+                    <!-- STEP 1: SERVICES -->
+                    <section id="step1" class="step-section active">
+                        <div class="step-intro">
+                            <span class="step-label">SELECT SERVICES</span>
+                            <h1 class="display-heading">Curate Your<br>Perfect Experience</h1>
+                        </div>
+
+                        <nav class="category-nav" id="categoryNav">
+                            <!-- JS Inject Categories -->
+                        </nav>
+
+                        <div class="services-container" id="servicesList">
+                            <!-- JS Inject Services -->
+                        </div>
+                    </section>
+
+                    <!-- STEP 2: DATE & TIME -->
+                    <section id="step2" class="step-section">
+                        <button class="back-btn" onclick="goToStep(1)">
+                            <i class="bi bi-arrow-left"></i> Back to Services
+                        </button>
+                        <div class="step-intro">
+                            <span class="step-label">SELECT DATE & TIME</span>
+                            <h1 class="display-heading">Find Your<br>Perfect Moment</h1>
+                        </div>
+
+                        <div class="calendar-wrapper">
+                            <div class="calendar-scroll" id="calendarDays">
+                                <!-- JS Inject Calendar -->
+                            </div>
+                        </div>
+                        <div class="time-section mt-5">
+                            <p class="timezone-notice">Times are shown in CDT.</p>
+                            <h4 class="section-subtitle" id="selectedDateDisplay">Thursday, May 21, 2026</h4>
+                            <div id="timeSlots">
+                                <!-- JS Inject buckets -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- STEP 3: CONTACT & CHECKOUT -->
+                    <section id="step3" class="step-section">
+                        <button class="back-btn" onclick="goToStep(2)">
+                            <i class="bi bi-arrow-left"></i> Back to Time
+                        </button>
+                        <div class="step-intro">
+                            <span class="step-label">CHECKOUT</span>
+                            <h1 class="display-heading">Appointment<br>Details</h1>
+                        </div>
+
+                        <form class="booking-form" id="contactForm">
+                            <!-- Cancellation Policy -->
+                            <div class="cancellation-policy">
+                                <i class="bi bi-clock-history"></i>
+                                <div>
+                                    <strong>Cancellation policy</strong><br>
+                                    Cancel before <span id="cancelDeadline">--</span><br>
+                                    <small class="text-muted">Please cancel or reschedule before the deadline to avoid
+                                        fees.</small>
+                                </div>
+                            </div>
+
+                            <!-- Contact Info -->
+                            <h4 class="section-subtitle mt-4">Contact info</h4>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">First name</label>
+                                    <input type="text" class="form-input" name="firstName" placeholder="John" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Last name</label>
+                                    <input type="text" class="form-input" name="lastName" placeholder="Doe" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-input" name="email" placeholder="john@example.com"
+                                        required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Phone number</label>
+                                    <div class="phone-input-wrapper">
+                                        <select class="country-code" name="countryCode">
+                                            <option value="+1">🇨🇦 +1</option>
+                                            <option value="+1">🇺🇸 +1</option>
+                                        </select>
+                                        <input type="tel" class="form-input" name="phone" placeholder="(000) 000-0000"
+                                            required>
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <label class="form-label">Appointment note <span
+                                            class="text-muted">(Optional)</span></label>
+                                    <textarea class="form-input" name="notes" rows="2"
+                                        placeholder="Special requests, allergies, etc..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Payment Section (Shown only if total > $200) -->
+                            <div id="paymentSection" style="display: none;">
+                                <h4 class="section-subtitle mt-4">Secure Your Appointment</h4>
+                                <p class="text-muted small">Authorization required for bookings over CA$200. No charge
+                                    today.</p>
+                                <div id="card-element" class="form-input"></div>
+                                <div id="card-errors" class="text-danger mt-2 small"></div>
+                            </div>
+
+                            <!-- Summary Summary -->
+                            <div class="appointment-summary-block mt-4">
+                                <h4 class="section-subtitle">Appointment summary</h4>
+                                <div id="appointmentSummaryDate" class="fw-bold mb-1"></div>
+                                <div id="appointmentSummaryTime" class="text-muted mb-3"></div>
+
+                                <div id="appointmentSummaryItems">
+                                    <!-- JS Inject Items -->
+                                </div>
+
+                                <div class="summary-totals mt-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span>Subtotal</span>
+                                        <span id="step3Subtotal">CA$0.00</span>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between fw-bold fs-5">
+                                        <span>Total</span>
+                                        <span id="step3Total">CA$0.00</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between text-muted small mt-2">
+                                        <span>Due at appointment</span>
+                                        <span id="step3DueAtAppt">CA$0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <button class="btn-primary-lux w-100 mt-4" id="step3BookBtn" onclick="handleMainAction()"
+                            disabled>
+                            Book Appointment
+                        </button>
+                        <p class="text-center small text-muted mt-3">Powered by Sonia's Beauty Salon & Spa</p>
+                    </section>
+
+                </div>
             </div>
+        </main>
 
-            <div class="content-wrapper">
-                <!-- STEP 1: SERVICES -->
-                <div id="step-1" class="step-view active-view">
-                    <h2 class="section-title font-playfair">Curate Your<br>Services</h2>
-                    <div class="category-wrapper" id="catNav">
-                        <!-- Categories like Nails, Wax, Add-on injected here -->
-                    </div>
-                    <div class="service-grid" id="services-list">
-                        <!-- Services injected here -->
-                    </div>
+        <!-- RIGHT PANEL: DESKTOP SUMMARY -->
+        <aside class="summary-panel">
+            <div class="summary-inner">
+                <div class="summary-header">
+                    <h2 class="summary-title">Your Booking</h2>
+                    <p class="summary-specialist">Sonia's Salon & Spa</p>
                 </div>
 
-                <!-- STEP 2: STAFF (Filtred based on services) -->
-                <div id="step-2" class="step-view d-none">
-                    <button class="btn-back-lux" onclick="goToStep(1)">← Back to Services</button>
-                    <h2 class="section-title font-playfair">Select Your<br>Specialist</h2>
-                    <div class="staff-grid row g-3" id="staff-list">
-                        <!-- Staff injected here -->
-                    </div>
-                    <p class="staff-note mt-4" id="staff-note" style="display:none;">
-                        💡 Some specialists are unavailable for the selected combination of services.
-                    </p>
-                </div>
-
-                <!-- STEP 3: DATE & TIME -->
-                <div id="step-3" class="step-view d-none">
-                    <button class="btn-back-lux" onclick="goToStep(2)">← Back to Specialist</button>
-                    <h2 class="section-title font-playfair">Find Your<br>Perfect Time</h2>
-                    <div class="calendar-lux" id="calendar">
-                        <!-- 14-day calendar injected here -->
-                    </div>
-                    <h6 class="time-header text-uppercase mt-4">Available Slots</h6>
-                    <div class="time-flex-grid" id="time-slots">
-                        <!-- Time pills injected here -->
-                    </div>
-                </div>
-
-                <!-- STEP 4: CONTACT DETAILS -->
-                <div id="step-4" class="step-view d-none">
-                    <button class="btn-back-lux" onclick="goToStep(3)">← Back to Time</button>
-                    <h2 class="section-title font-playfair">Finalize Your<br>Reservation</h2>
-                    <div class="contact-form-lux">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label-lux">First Name</label>
-                                <input type="text" id="fname" class="lux-input" placeholder="e.g. John">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label-lux">Last Name</label>
-                                <input type="text" id="lname" class="lux-input" placeholder="e.g. Doe">
-                            </div>
-                            <div class="col-md-12 mt-3">
-                                <label class="form-label-lux">Email Address</label>
-                                <input type="email" id="email" class="lux-input" placeholder="you@example.com">
-                            </div>
-                            <div class="col-md-12 mt-3">
-                                <label class="form-label-lux">Phone Number</label>
-                                <input type="tel" id="phone" class="lux-input" placeholder="+1 (431) 000-0000">
-                            </div>
+                <div class="summary-items-wrapper">
+                    <div class="summary-items" id="summaryItems">
+                        <div class="empty-summary">
+                            <i class="bi bi-bag"></i>
+                            <p>No services selected</p>
                         </div>
                     </div>
                 </div>
+
+                <div class="summary-footer">
+                    <div class="price-breakdown">
+                        <div class="price-row"><span>Subtotal</span><span id="subtotal">CA$0.00</span></div>
+                        <div class="price-total"><span>Total</span><span id="total">CA$0.00</span></div>
+                    </div>
+                    <div class="duration-badge" id="durationBadge">
+                        <i class="bi bi-clock"></i> 0 min
+                    </div>
+                    <button class="btn-primary-lux" id="primaryActionBtn" onclick="handleMainAction()" disabled>
+                        Continue to Date & Time
+                    </button>
+                    <p class="summary-note"><i class="bi bi-shield-check"></i> Secure booking guaranteed</p>
+                </div>
             </div>
-        </div>
+        </aside>
 
-        <!-- RIGHT PANEL: DESKTOP SUMMARY (Hidden on Mobile) -->
-        <div class="right-panel">
-            <div class="summary-card">
-                <div class="summary-header">
-                    <h3 class="summary-title font-playfair">Your Booking</h3>
-                    <p class="summary-specialist" id="cart-staff-name">Any Specialist</p>
-                </div>
+    </div>
 
-                <div class="cart-list" id="cart-items">
-                    <div class="empty-state">No services selected</div>
-                </div>
-
-                <div class="divider-lux"></div>
-
-                <div class="summary-details">
-                    <div class="summary-row">
-                        <span>Subtotal</span>
-                        <span id="cart-subtotal">CA$0.00</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Tax (13%)</span>
-                        <span id="cart-tax">CA$0.00</span>
-                    </div>
-                    <div class="total-row mt-3">
-                        <span>Total</span>
-                        <span class="total-amount" id="cart-total">CA$0.00</span>
-                    </div>
-                </div>
-
-                <div class="duration-tag mt-3" id="cart-time">Duration: 0 min</div>
-
-                <button id="nextBtn" class="btn-book-lux" onclick="handleMainAction()" disabled>
-                    Continue
+    <!-- STAFF PICKER MODAL -->
+    <div class="luxury-modal-overlay" id="staffPickerModal">
+        <div class="luxury-modal staff-picker-modal">
+            <div class="modal-header-lux">
+                <h3 id="staffPickerTitle">Select Specialist</h3>
+                <button class="modal-close-btn" onclick="closeStaffPickerModal()">
+                    <i class="bi bi-x-lg"></i>
                 </button>
             </div>
-            <p class="footer-note text-center mt-4">✨ Sonia's Beauty & Grooming Excellence ✨</p>
-        </div>
-
-    </div>
-
-    <!-- 3. MOBILE FLOATING CART (Hidden on Desktop) -->
-    <div class="mobile-cart-bar d-lg-none" id="mobileCartBar">
-        <div class="d-flex justify-content-between align-items-center w-100">
-            <div class="mobile-cart-info" onclick="toggleMobileSummary()">
-                <div class="fw-bold" id="mobile-cart-total">CA$0.00</div>
-                <div class="small text-muted" id="mobile-cart-time-display">0 min</div>
-            </div>
-            <button class="btn-book-lux-sm" id="mobileNextBtn" onclick="handleMainAction()" disabled>
-                Continue
-            </button>
-        </div>
-    </div>
-
-    <!-- 4. MOBILE SUMMARY DRAWER (Slides up) -->
-    <div class="mobile-summary-overlay d-lg-none" id="mobileSummaryOverlay">
-        <div class="overlay-header">
-            <div class="pull-bar" onclick="toggleMobileSummary()"></div>
-            <div class="d-flex justify-content-between align-items-center p-3">
-                <h5 class="fw-bold mb-0">Your Booking</h5>
-                <button class="btn-close" onclick="toggleMobileSummary()"></button>
+            <div class="modal-body-lux" id="staffPickerContainer">
+                <!-- JS Inject Staff -->
             </div>
         </div>
-        <div class="overlay-body p-4">
-            <div id="mobile-cart-items-list"></div>
-            <div class="divider-lux"></div>
-            <div id="mobile-calculations-area"></div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div class="luxury-modal-overlay" id="successModal">
+        <div class="luxury-modal">
+            <div class="modal-icon">
+                <div class="success-checkmark">
+                    <div class="check-icon">
+                        <span class="icon-line line-tip"></span>
+                        <span class="icon-line line-long"></span>
+                        <div class="icon-circle"></div>
+                        <div class="icon-fix"></div>
+                    </div>
+                </div>
+            </div>
+            <h2 class="modal-title">Booking Confirmed!</h2>
+            <p class="modal-message">
+                Your luxury experience has been reserved.<br>
+                Confirmation sent to <strong id="confirmEmail"></strong>
+            </p>
+            <div class="booking-summary-modal">
+                <div class="summary-row-modal"><i class="bi bi-calendar3"></i><span id="confirmDate"></span></div>
+                <div class="summary-row-modal"><i class="bi bi-clock"></i><span id="confirmTime"></span></div>
+                <div class="summary-row-modal"><i class="bi bi-stars"></i><span id="confirmServices"></span></div>
+            </div>
+            <button class="btn-modal-close" onclick="closeSuccessModal()">Return to Homepage</button>
+            <p class="modal-footer-note"><i class="bi bi-envelope"></i> Check your email for details</p>
         </div>
     </div>
 
-    <!-- Scripts -->
+    <!-- MOBILE BOTTOM BAR -->
+    <div class="mobile-bottom-bar">
+        <div class="mobile-summary" onclick="toggleMobileDrawer()">
+            <div class="mobile-total" id="mobileTotal">CA$0.00</div>
+            <div class="mobile-count" id="mobileCount">0 services • 0 min</div>
+        </div>
+        <button class="btn-mobile-action" id="mobileActionBtn" onclick="handleMainAction()" disabled>
+            Continue
+        </button>
+    </div>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-handle" onclick="toggleMobileDrawer()"></div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h3>Your Booking</h3>
+                <button class="drawer-close" onclick="toggleMobileDrawer()"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div id="drawerItems">
+                <!-- Mirror of summary -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JS -->
     <script src="assets/js/booking-logic.js"></script>
 </body>
 

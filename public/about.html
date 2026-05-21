@@ -10,6 +10,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Google Fonts -->
     <link
@@ -56,7 +57,7 @@
             <nav class="desktop-nav d-none d-lg-flex align-items-center">
                 <a class="nav-link" href="/">Home</a>
                 <a class="nav-link active" href="/about">About</a>
-
+                <a class="nav-link" href="/gallery">Gallery</a>
                 <a class="nav-link" href="/contact">Contact</a>
                 <a href="/book-now" class="btn booknow-btn ms-4">Book Now</a>
             </nav>
@@ -81,164 +82,272 @@
     </header>
 
     <main>
-        <!-- 1. CINEMATIC VIDEO HERO -->
-        <section class="about-hero">
-            <div class="video-container">
-                <!-- Your MP4 Video -->
-                <video autoplay muted loop playsinline class="about-bg-video">
+        <!-- ================= 1. CINEMATIC HERO ================= -->
+        <section class="about-hero-lux">
+            <div class="hero-video-wrap">
+                <video autoplay muted loop playsinline class="hero-video-bg">
                     <source src="assets/about-us.mp4" type="video/mp4">
                 </video>
-                <div class="video-overlay"></div>
+                <div class="hero-video-overlay"></div>
             </div>
 
-            <div class="container hero-text-box">
-                <h1 class="display-1 font-playfair animate-fadeUp">A Sanctuary of <br>Elegance</h1>
-                <p class="ahero-tag animate-fadeUp delay-1">EST. 2023 • CANADA</p>
+            <div class="container position-relative">
+                <div class="hero-content-center">
+                    <span class="hero-tag animate-on-scroll">Est. 2023 • Winnipeg</span>
+                    <h1 class="hero-title-lux shimmer-text animate-on-scroll">
+                        A Sanctuary of<br>Elegance
+                    </h1>
+                    <div class="hero-line mx-auto animate-on-scroll"></div>
+                    <p class="hero-subtitle animate-on-scroll">
+                        Where luxury meets artistry. Where you become the masterpiece.
+                    </p>
+                </div>
+            </div>
+
+            <div class="scroll-down">
+                <span class="scroll-text">Discover More</span>
+                <div class="scroll-bar"></div>
             </div>
         </section>
 
-        <!-- 2. WELCOME SECTION -->
-        <section class="about-intro py-5">
-            <div class="container py-5 text-center">
+        <!-- ================= 2. WELCOME (Minimal & Impactful) ================= -->
+        <section class="welcome-minimal py-100">
+            <div class="container">
                 <div class="row justify-content-center">
-                    <div class="col-lg-8 animate-on-scroll">
-                        <h5 class="text-rose text-uppercase fw-bold mb-4 ls-3">Welcome to Sonia's</h5>
-                        <p class="lead-text font-playfair">
-                            Where luxury and beauty intertwine to create a haven of elegance and self-expression.
-                            Our establishment is more than just a place to get pampered—it is a sanctuary
-                            designed to uplift your natural beauty to its fullest potential.
+                    <div class="col-lg-8 text-center">
+                        <span class="hero-tag animate-on-scroll">Welcome to Sonia's</span>
+                        <h2 class="shimmer-text display-4 font-playfair mb-4 animate-on-scroll">
+                            More Than a Salon
+                        </h2>
+                        <p class="welcome-text animate-on-scroll">
+                            We are a sanctuary of elegance in Winnipeg, specializing
+                            and high-end beauty treatments. This is not just a place to get pampered—
+                            it's where your natural beauty reaches its fullest potential.
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. OUR STORY & PHILOSOPHY (Split Layout) -->
-        <section class="story-philosophy py-5 bg-dark-lux">
-            <div class="container py-5">
-                <div class="row g-5 align-items-center">
-                    <div class="col-md-6 animate-on-scroll">
-                        <div class="about-image-frame">
-                            <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=2072&auto=format&fit=crop"
-                                alt="Salon Interior" class="img-fluid">
+        <!-- ================= 3. STORY & VALUES (Card Grid) ================= -->
+        <section class="story-values-sec py-100">
+            <div class="container">
+                <div class="row g-4">
+
+                    <!-- Story Card -->
+                    <div class="col-lg-6">
+                        <div class="value-card animate-on-scroll">
+                            <div class="value-image">
+                                <img src="/assets/image/room.jfif"
+                                    alt="Salon Interior">
+                            </div>
+                            <div class="value-content">
+                                <h3 class="value-title">Our Story</h3>
+                                <p class="value-text">
+                                    Born from a passion for artistry and style, Sonia's was envisioned as a space
+                                    where every individual could experience superior care, tranquility, and
+                                    rejuvenation.
+                                </p>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-md-6 animate-on-scroll">
-                        <h2 class="font-playfair text-rose mb-4">Our Story</h2>
-                        <p class="text-gray">Born out of sheer passion for artistry and style, Sonia's was envisioned as
-                            a space where every individual—man or woman—could experience superior care, tranquility, and
-                            rejuvenation.</p>
 
-                        <h2 class="font-playfair text-rose mt-5 mb-4">Our Philosophy</h2>
-                        <p class="text-gray">We believe that every person is unique and deserves to be treated as such.
-                            Our philosophy revolves around enhancing your individuality, bringing out your inner
-                            confidence, and celebrating your style.</p>
+                    <!-- Philosophy Card -->
+                    <div class="col-lg-6">
+                        <div class="value-card animate-on-scroll">
+                            <div class="value-image">
+                                <img src="/assets/image/beautytreatment.webp"
+                                    alt="Beauty Treatment">
+                            </div>
+                            <div class="value-content">
+                                <h3 class="value-title">Our Philosophy</h3>
+                                <p class="value-text">
+                                    Every person is unique and deserves to be treated as such. We enhance your
+                                    individuality, bring out your inner confidence, and celebrate your style.
+                                </p>
+                            </div>
+                        </div>
                     </div>
+
                 </div>
             </div>
         </section>
+       
+        <!-- ================= 5. TEAM PREVIEW ================= -->
 
-        <!-- 4. THE EXPERIENCE (Dreamy Ripple Effect) -->
-        <section class="experience-detail py-5">
-            <div class="container py-5 text-center">
-                <div class="row justify-content-center">
-                    <div class="col-lg-10 animate-on-scroll">
-                        <h2 class="display-4 font-playfair mb-5">The Sonia's Experience</h2>
-                        <p class="experience-p">From the moment you step through our door, you will be engulfed in an
-                            atmosphere of sophistication and relaxation. Whether you are here for precision grooming or
-                            a luxurious spa retreat, our modern elegance provides a comfortable space for you to unwind
-                            and pamper yourself.</p>
-                        <div class="mt-5">
-                            <div class="hero-btns animate-item">
-                                <a href="/book-now" class="btn-premium">
-                                    <span>Book Appointment</span>
-                                </a>
+        <section class="team-preview-sec py-100">
+            <div class="container">
 
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <span class="hero-tag animate-on-scroll">The Artists</span>
+                        <h2 class="shimmer-text display-4 font-playfair animate-on-scroll">Meet Our Team</h2>
+                        <div class="hero-line mx-auto animate-on-scroll"></div>
+
+                        <p class="mt-3 animate-on-scroll">
+                            Passionate professionals dedicated to beauty, care, and confidence.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- Sonia -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="team-card-mini animate-on-scroll">
+                            <div class="team-photo-mini">
+                                <img src="/assets/image/soniaOwner.png" alt="Sonia">
                             </div>
+                            <div class="team-info-mini">
+                                <h4>Sonia</h4>
+                                <p>Owner & Founder</p>
+                                <small>10+ years experience • Nail Specialist</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sigi -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="team-card-mini animate-on-scroll">
+                            <div class="team-photo-mini">
+                                <img src="/assets/image/sigiteam.png" alt="Sigi">
+                            </div>
+                            <div class="team-info-mini">
+                                <h4>Sigi</h4>
+                                <p>Spa Manager</p>
+                                <small>9+ years experience • Gel Nails Expert</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sandeep -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="team-card-mini animate-on-scroll">
+                            <div class="team-photo-mini">
+                                <img src="/assets/image/sandeepteam.png" alt="Sandeep">
+                            </div>
+                            <div class="team-info-mini">
+                                <h4>Sandeep</h4>
+                                <p>Esthetician</p>
+                                <small>Shellac Mani & Pedi Specialist</small>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="hero-btns mt-5 animate-on-scroll text-center">
+                    <a href="/book-us" class="btn-premium">
+                        <span>Book With Our Team</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= 6. FINAL CTA ================= -->
+        <section class="about-cta-sec">
+            <div class="cta-bg-overlay"></div>
+            <div class="container position-relative">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="cta-title shimmer-text animate-on-scroll">Ready to Experience Luxury?</h2>
+                        <p class="cta-text animate-on-scroll">
+                            Your transformation begins with a single appointment. Let us show you
+                            what true elegance feels like.
+                        </p>
+                        <div class="cta-buttons animate-on-scroll">
+                            <a href="/book-us" class="btn-premium"><span>Book Now</span></a>
+                            <a href="/contact" class="btn-link-lux">Or Contact Us</a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
-
-
     <footer class="luxury-footer">
         <div class="container">
-            <div class="row gy-5">
 
-                <!-- Column 1: Brand & Social -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="footer-info">
-                        <h3 class="footer-logo font-playfair">SONIA'S</h3>
-                        <p class="footer-bio">
-                            A sanctuary of elegance in Winnipeg. We specialize in precision grooming and high-end beauty
-                            treatments for men and women.
-                        </p>
-                        <div class="footer-social">
-                            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                            <a href="https://wa.me/14319771222" class="wa-footer-btn">
-                                <i class="bi bi-whatsapp"></i> Chat with Us
-                            </a>
-                        </div>
+            <!-- Mobile: Collapsible Sections / Desktop: Normal Grid -->
+            <div class="footer-main">
+
+                <!-- Column 1: Brand & Social (Always Visible) -->
+                <div class="footer-brand-section">
+                    <h3 class="footer-logo">SONIA'S</h3>
+                    <p class="footer-tagline">Precision  & luxury beauty treatments in Winnipeg.</p>
+
+                    <div class="footer-social-links">
+                        <a href="https://www.instagram.com/soniasbeautysalonandspa/" target="_blank" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/p/Sonias-Beauty-Salon-and-Spa-61578722960860/" target="_blank" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://wa.me/14319771222" target="_blank" class="whatsapp-btn" aria-label="WhatsApp">
+                            <i class="bi bi-whatsapp"></i>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Column 2: Quick Links -->
-                <div class="col-lg-2 col-md-6 ps-lg-5">
-                    <h6 class="footer-title">Explore</h6>
-                    <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/about">About Us</a></li>
-                        <li><a href="/services">Services</a></li>
-                        <li><a href="/book-us">Book Online</a></li>
-                        <li><a href="/contact">Contact</a></li>
-                    </ul>
-                </div>
+                <!-- Desktop Grid / Mobile Accordion -->
+                <div class="footer-columns">
 
-                <!-- Column 3: Working Hours -->
-                <div class="col-lg-3 col-md-6">
-                    <h6 class="footer-title">Salon Hours</h6>
-                    <ul class="footer-hours">
-                        <li><span>Mon - Sun:</span> <span>10:00 AM - 8:00 PM</span></li>
-                        <li class="text-rose mt-2">Open 7 Days a Week</li>
-                    </ul>
-                </div>
+                    <!-- Column 2: Quick Links -->
+                    <div class="footer-column">
+                        <button class="footer-toggle" onclick="toggleFooterSection(this)">
+                            <span class="footer-heading">Quick Links</span>
+                            <i class="bi bi-chevron-down toggle-icon"></i>
+                        </button>
+                        <div class="footer-content">
+                            <ul class="footer-menu">
+                                <li><a href="/">Home</a></li>
+                                <li><a href="/about">About</a></li>
+                                <li><a href="/gallery">Gallery</a></li>
+                                <li><a href="/book-us">Book Now</a></li>
+                                <li><a href="/contact">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
 
-                <!-- Column 4: Contact Info (Winnipeg Address) -->
-                <div class="col-lg-3 col-md-6">
-                    <h6 class="footer-title">Visit Us</h6>
-                    <ul class="footer-contact-list">
-                        <li>
-                            <i class="bi bi-geo-alt"></i>
-                            <span>205 Lucas Ave #122, <br>Winnipeg, MB R2R 2S9</span>
-                        </li>
-                        <li>
-                            <i class="bi bi-envelope"></i>
-                            <a href="mailto:soniasbeautysalon.Winnipeg@gmail.com">Email Us</a>
-                        </li>
-                        <li>
-                            <i class="bi bi-telephone"></i>
-                            <a href="tel:+14319771222">+1 431-977-1222</a>
-                        </li>
-                    </ul>
+                    <!-- Column 4: Contact -->
+                    <div class="footer-column">
+                        <button class="footer-toggle" onclick="toggleFooterSection(this)">
+                            <span class="footer-heading">Get In Touch</span>
+                            <i class="bi bi-chevron-down toggle-icon"></i>
+                        </button>
+                        <div class="footer-content">
+                            <ul class="footer-contact">
+                                <li>
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span>205 Lucas Ave #122<br>Winnipeg, MB R2R 2S9</span>
+                                </li>
+                                <li>
+                                    <i class="bi bi-telephone"></i>
+                                    <a href="tel:+14319771222">+1 (431) 977-1222</a>
+                                </li>
+                                <li>
+                                    <i class="bi bi-envelope"></i>
+                                    <a href="mailto:soniasbeautysalon.Winnipeg@gmail.com">soniasbeautysalon.Winnipeg@gmail.com</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
 
             <!-- Footer Bottom -->
             <div class="footer-bottom">
-                <div class="row align-items-center">
-                    <div class="col-md-6 text-center text-md-start">
-                        <p class="mb-0">&copy; 2024 Sonia's Beauty Salon & Spa. All Rights Reserved.</p>
-                    </div>
-                    <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
-                        <img src="assets/image/logowehite.webp" alt="Sonia's Logo Small"
-                            style="height: 40px; opacity: 0.5;">
-                    </div>
+                <div class="footer-credits">
+                    <p>&copy; 2025 Sonia's Beauty Salon & Spa</p>
+                    <p class="rights-text">All Rights Reserved</p>
+                </div>
+                <div class="footer-logo-small">
+                    <img src="assets/image/logowehite.webp" alt="Sonia's Logo">
                 </div>
             </div>
+
         </div>
     </footer>
     <!-- Bootstrap JS -->
