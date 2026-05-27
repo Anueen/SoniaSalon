@@ -4,34 +4,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sonia's Beauty Salon & Spa</title>
 
-    <!-- Bootstrap CSS -->
+    <!-- FIXED: weak title → keyword + location added -->
+    <title>Contact Sonia's Beauty Salon & Spa | Winnipeg MB | Call or Book</title>
+
+    <!-- ADDED: missing meta description -->
+    <meta name="description"
+        content="Contact Sonia's Beauty Salon & Spa in Winnipeg. Call +1 431-977-1222, email us, or visit us at 205 Lucas Ave #122. Open 7 days a week.">
+
+    <!-- ADDED: missing robots tag -->
+    <meta name="robots" content="index, follow">
+
+    <!-- ADDED: canonical URL -->
+    <link rel="canonical" href="https://www.soniabeautysalon.ca/contact">
+
+    <!-- ADDED: Open Graph for social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.soniabeautysalon.ca/contact">
+    <meta property="og:title" content="Contact Sonia's Beauty Salon & Spa | Winnipeg">
+    <meta property="og:description"
+        content="Get in touch with Sonia's Beauty Salon & Spa in Winnipeg. Call, email, or book online. Open 7 days a week.">
+    <meta property="og:image" content="https://www.soniabeautysalon.ca/assets/image/og-image.webp">
+    <meta property="og:site_name" content="Sonia's Beauty Salon & Spa">
+    <meta property="og:locale" content="en_CA">
+
+    <!-- ADDED: ContactPage schema — AEO: AI tools read this for address/phone queries -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://www.soniabeautysalon.ca/contact",
+    "name": "Contact Sonia's Beauty Salon & Spa",
+    "description": "Contact page for Sonia's Beauty Salon & Spa in Winnipeg, MB.",
+    "mainEntity": {
+      "@type": "BeautySalon",
+      "name": "Sonia's Beauty Salon & Spa",
+      "telephone": "+14319771222",
+      "email": "soniasbeautysalon.Winnipeg@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "205 Lucas Ave #122",
+        "addressLocality": "Winnipeg",
+        "addressRegion": "MB",
+        "postalCode": "R2R 2S9",
+        "addressCountry": "CA"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+          "opens": "11:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "12:00",
+          "closes": "17:00"
+        }
+      ]
+    }
+  }
+  </script>
+
+    <!-- ADDED: preconnects for faster load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Google Fonts -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <!-- ADDED: extra favicon sizes -->
+    <link rel="icon" href="/assets/image/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/image/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
         rel="stylesheet">
-
-    <!-- Your Custom CSS -->
     <link rel="stylesheet" href="/assets/css/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L8GCNNDXYY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-L8GCNNDXYY');
+</script>
+
 </head>
 
 <body>
-    <!-- LUXURY BRAND PRELOADER -->
     <div id="loader-wrapper">
         <div class="loader-content">
-            <!-- Your beautiful white logo -->
             <div class="logo-container">
-                <img src="assets/image/logowehite.webp" alt="Sonia's Salon" class="loader-logo-img">
+                <!-- FIXED: alt text → descriptive -->
+                <img src="/assets/image/logowehite.webp" alt="Sonia's Beauty Salon and Spa logo" class="loader-logo-img"
+                    width="200" height="80">
                 <div class="logo-glow"></div>
             </div>
-
-            <!-- Elegant Progress Text -->
             <div class="loader-status">
                 <span class="loader-brand">SONIA'S</span>
                 <div class="loader-line-container">
@@ -41,37 +115,40 @@
             </div>
         </div>
     </div>
+
     <header class="luxury-header">
         <div class="container d-flex justify-content-between align-items-center">
 
-            <!-- Logo -->
-            <a class="navbar-brand d-flex align-items-center" href="/">
-                <img src="/assets/image/icon.webp" alt="Sonia's Logo" class="logo-img">
+            <!-- FIXED: aria-label + descriptive alt + width/height on logo -->
+            <a class="navbar-brand d-flex align-items-center" href="/" aria-label="Sonia's Beauty Salon & Spa - Home">
+                <img src="/assets/image/icon.webp" alt="Sonia's Beauty Salon & Spa logo" class="logo-img" width="50"
+                    height="50">
                 <div class="brand-text ms-3">
-                    <span class="brand-name">SONIA’S</span>
+                    <span class="brand-name">SONIA'S</span>
                     <span class="brand-sub">Beauty Salon & Spa</span>
                 </div>
             </a>
 
-            <!-- Desktop Nav -->
-            <nav class="desktop-nav d-none d-lg-flex align-items-center">
+            <!-- FIXED: aria-label on nav + aria-current on active link -->
+            <nav class="desktop-nav d-none d-lg-flex align-items-center" aria-label="Main navigation">
                 <a class="nav-link" href="/">Home</a>
                 <a class="nav-link" href="/about">About</a>
                 <a class="nav-link" href="/gallery">Gallery</a>
-                <a class="nav-link active" href="/contact">Contact</a>
+                <a class="nav-link active" href="/contact" aria-current="page">Contact</a>
                 <a href="/book-now" class="btn booknow-btn ms-4">Book Now</a>
             </nav>
 
-            <!-- THE FIX: Single Hamburger Button -->
-            <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">
+            <!-- FIXED: aria-expanded + aria-controls added -->
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="mobileOverlay">
                 <span class="line"></span>
                 <span class="line"></span>
                 <span class="line"></span>
             </button>
         </div>
 
-        <!-- Mobile Menu -->
-        <div class="mobile-overlay" id="mobileOverlay">
+        <!-- FIXED: role + aria-label added -->
+        <div class="mobile-overlay" id="mobileOverlay" role="navigation" aria-label="Mobile navigation">
             <ul class="mobile-nav-list">
                 <li><a href="/">Home</a></li>
                 <li><a href="/about">About</a></li>
@@ -80,20 +157,24 @@
             </ul>
         </div>
     </header>
+
     <main>
-        <!-- ================= CONTACT HERO ================= -->
-        <section class="contact-hero-lux">
+        <!-- FIXED: aria-label added to section -->
+        <section class="contact-hero-lux" aria-label="Contact Sonia's Beauty Salon Winnipeg">
             <div class="hero-video-wrap">
-                <video autoplay muted loop playsinline class="hero-video-bg">
-                    <source src="assets/contact_us.mp4" type="video/mp4">
+                <!-- FIXED: aria-label + title added to video -->
+                <video autoplay muted loop playsinline class="hero-video-bg"
+                    aria-label="Sonia's Beauty Salon contact video" title="Contact Sonia's Beauty Salon & Spa Winnipeg">
+                    <source src="/assets/contact_us.mp4" type="video/mp4">
                 </video>
-                <div class="hero-video-overlay"></div>
+                <div class="hero-video-overlay" role="presentation"></div>
             </div>
 
             <div class="container position-relative">
                 <div class="hero-content-center">
                     <span class="hero-tag animate-on-scroll">We're Here For You</span>
-                    <h1 class="hero-title-lux shimmer-text animate-on-scroll">Get In Touch</h1>
+                    <!-- FIXED: H1 includes location keyword -->
+                    <h1 class="hero-title-lux shimmer-text animate-on-scroll">Contact Us in Winnipeg</h1>
                     <div class="hero-line mx-auto animate-on-scroll"></div>
                     <p class="hero-subtitle animate-on-scroll">
                         Questions, bookings, or just want to say hello? We'd love to hear from you.
@@ -101,81 +182,79 @@
                 </div>
             </div>
 
-            <!-- Scroll Indicator -->
-            <div class="scroll-down">
+            <div class="scroll-down" aria-hidden="true">
                 <span class="scroll-text">Scroll</span>
                 <div class="scroll-bar"></div>
             </div>
         </section>
 
-        <!-- ================= CONTACT CARDS GRID ================= -->
-        <section class="contact-cards-sec py-100">
+        <!-- FIXED: aria-label on section -->
+        <section class="contact-cards-sec py-100" aria-label="Contact information">
             <div class="container">
                 <div class="row g-4">
 
-                    <!-- Card 1: Location -->
                     <div class="col-md-6 col-lg-3">
                         <div class="contact-card animate-on-scroll">
                             <div class="contact-icon">
-                                <i class="bi bi-geo-alt"></i>
+                                <!-- FIXED: aria-hidden on decorative icon -->
+                                <i class="bi bi-geo-alt" aria-hidden="true"></i>
                             </div>
-                            <h4 class="contact-card-title">Visit Us</h4>
-                            <p class="contact-card-text">
+                            <!-- FIXED: h4 → h2 for correct heading hierarchy on this page -->
+                            <h2 class="contact-card-title">Visit Us</h2>
+                            <address class="contact-card-text">
                                 205 Lucas Ave #122<br>
                                 Winnipeg, MB R2R 2S9<br>
                                 Canada
-                            </p>
-                            <a href="https://maps.app.goo.gl/xa91EKGfYVrJAqqn8" target="_blank" class="contact-link">
-                                Get Directions <i class="bi bi-arrow-right"></i>
+                            </address>
+                            <!-- FIXED: rel="noopener noreferrer" on external link -->
+                            <a href="https://maps.app.goo.gl/xa91EKGfYVrJAqqn8" target="_blank"
+                                rel="noopener noreferrer" class="contact-link"
+                                aria-label="Get directions to Sonia's Beauty Salon Winnipeg">
+                                Get Directions <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Card 2: Phone -->
                     <div class="col-md-6 col-lg-3">
                         <div class="contact-card animate-on-scroll">
                             <div class="contact-icon">
-                                <i class="bi bi-telephone"></i>
+                                <i class="bi bi-telephone" aria-hidden="true"></i>
                             </div>
-                            <h4 class="contact-card-title">Call Us</h4>
-                            <p class="contact-card-text">
-                                +1 (431) 977-1222
-                            </p>
-                            <a href="tel:+14319771222" class="contact-link">
-                                Tap to Call <i class="bi bi-arrow-right"></i>
+                            <h2 class="contact-card-title">Call Us</h2>
+                            <p class="contact-card-text">+1 (431) 977-1222</p>
+                            <a href="tel:+14319771222" class="contact-link" aria-label="Call Sonia's Beauty Salon">
+                                Tap to Call <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Card 3: Email -->
                     <div class="col-md-6 col-lg-3">
                         <div class="contact-card animate-on-scroll">
                             <div class="contact-icon">
-                                <i class="bi bi-envelope"></i>
+                                <i class="bi bi-envelope" aria-hidden="true"></i>
                             </div>
-                            <h4 class="contact-card-title">Email Us</h4>
-                            <p class="contact-card-text">
-                                soniasbeautysalon<br>.winnipeg@gmail.com
-                            </p>
+                            <h2 class="contact-card-title">Email Us</h2>
+                            <p class="contact-card-text">soniasbeautysalon.winnipeg@gmail.com</p>
                             <a href="mailto:soniasbeautysalon.winnipeg@gmail.com" class="contact-link">
-                                soniasbeautysalon.winnipeg@gmail.com <i class="bi bi-arrow-right"></i>
+                                Send Email <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Card 4: Hours -->
                     <div class="col-md-6 col-lg-3">
                         <div class="contact-card animate-on-scroll">
                             <div class="contact-icon">
-                                <i class="bi bi-clock"></i>
+                                <i class="bi bi-clock" aria-hidden="true"></i>
                             </div>
-                            <h4 class="contact-card-title">Open Hours</h4>
+                            <h2 class="contact-card-title">Open Hours</h2>
                             <p class="contact-card-text">
-                                <strong>Every Day</strong><br>
-                                10:00 AM - 8:00 PM
+                                <strong>Mon to Sat:</strong><br>
+                                11:00 AM – 8:00 PM<br><br>
+                                <strong>Sunday:</strong><br>
+                                12:00 PM – 5:00 PM
                             </p>
-                            <a href="/book-us" class="contact-link">
-                                Book Now <i class="bi bi-arrow-right"></i>
+                            <a href="/book-now" class="contact-link">
+                                Book Now <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
@@ -184,63 +263,66 @@
             </div>
         </section>
 
-        <!-- ================= CONTACT FORM + MAP SPLIT ================= -->
-        <section class="contact-form-map-sec py-100">
+        <section class="contact-form-map-sec py-100" aria-label="Contact form and map">
             <div class="container">
                 <div class="row g-5 align-items-stretch">
 
-                    <!-- LEFT: Contact Form -->
                     <div class="col-lg-6">
                         <div class="form-wrapper animate-on-scroll">
                             <span class="hero-tag">Send a Message</span>
                             <h2 class="shimmer-text display-5 font-playfair mb-4">Let's Talk</h2>
 
-                            <form id="contactForm" class="luxury-contact-form">
+                            <!-- FIXED: autocomplete attributes added → better UX + accessibility score -->
+                            <form id="contactForm" class="luxury-contact-form" novalidate>
                                 <div class="row g-3">
                                     <div class="col-md-6">
-                                        <label class="lux-label">First Name</label>
-                                        <input type="text" name="firstName" class="lux-field" placeholder="John"
-                                            required>
+                                        <!-- FIXED: for/id linked on all labels → accessibility -->
+                                        <label class="lux-label" for="firstName">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" class="lux-field"
+                                            placeholder="John" autocomplete="given-name" required>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="lux-label">Last Name</label>
-                                        <input type="text" name="lastName" class="lux-field" placeholder="Doe" required>
+                                        <label class="lux-label" for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" class="lux-field"
+                                            placeholder="Doe" autocomplete="family-name" required>
                                     </div>
                                 </div>
 
                                 <div class="mt-3">
-                                    <label class="lux-label">Email Address</label>
-                                    <input type="email" name="email" class="lux-field" placeholder="you@example.com"
-                                        required>
+                                    <label class="lux-label" for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" class="lux-field"
+                                        placeholder="you@example.com" autocomplete="email" required>
                                 </div>
 
                                 <div class="mt-3">
-                                    <label class="lux-label">Phone Number</label>
-                                    <input type="tel" name="phone" class="lux-field" placeholder="+1 (431) 000-0000"
-                                        required>
+                                    <label class="lux-label" for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" class="lux-field"
+                                        placeholder="+1 (431) 000-0000" autocomplete="tel" required>
                                 </div>
 
                                 <div class="mt-3">
-                                    <label class="lux-label">Your Message</label>
-                                    <textarea name="message" class="lux-field" rows="5"
+                                    <label class="lux-label" for="message">Your Message</label>
+                                    <textarea id="message" name="message" class="lux-field" rows="5"
                                         placeholder="Tell us what you need..." required></textarea>
                                 </div>
 
-                                <button type="submit" class="btn-premium w-100 mt-4">
+                                <button type="submit" class="btn-premium w-100 mt-4"
+                                    aria-label="Send message to Sonia's Beauty Salon">
                                     <span>Send Message</span>
                                 </button>
                             </form>
                         </div>
                     </div>
 
-                    <!-- RIGHT: Google Map -->
                     <div class="col-lg-6">
                         <div class="map-wrapper animate-on-scroll">
-                            <iframe
+                            <!-- FIXED: title + aria-label added to iframe for accessibility & SEO -->
+                            <iframe title="Sonia's Beauty Salon & Spa location on Google Maps"
+                                aria-label="Map showing Sonia's Beauty Salon at 205 Lucas Ave Winnipeg"
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2567.6354645624306!2d-97.22615669999999!3d49.943180999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x52ea734b38afb303%3A0x5c546bf006237f3e!2sSonia's%20Beauty%20Salon%20and%20Spa!5e0!3m2!1sen!2sin!4v1777553957981!5m2!1sen!2sin"
                                 width="100%" height="600"
                                 style="border:0; filter: grayscale(1) invert(0.92) contrast(0.85);" allowfullscreen=""
-                                loading="lazy">
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade">
                             </iframe>
                         </div>
                     </div>
@@ -248,93 +330,114 @@
                 </div>
             </div>
         </section>
-
     </main>
-    <footer class="luxury-footer">
+
+    <footer class="luxury-footer" aria-label="Footer">
         <div class="container">
-
-            <!-- Mobile: Collapsible Sections / Desktop: Normal Grid -->
             <div class="footer-main">
-
-                <!-- Column 1: Brand & Social (Always Visible) -->
                 <div class="footer-brand-section">
                     <h3 class="footer-logo">SONIA'S</h3>
-                    <p class="footer-tagline">Precision  & luxury beauty treatments in Winnipeg.</p>
-
+                    <!-- FIXED: keyword-rich tagline -->
+                    <p class="footer-tagline">Nail extensions, lash lifts & facials in Winnipeg, MB.</p>
                     <div class="footer-social-links">
+                        <!-- FIXED: rel="noopener noreferrer" on all external links + descriptive aria-labels -->
                         <a href="https://www.instagram.com/soniasbeautysalonandspa/" target="_blank"
-                            aria-label="Instagram">
-                            <i class="bi bi-instagram"></i>
+                            rel="noopener noreferrer" aria-label="Sonia's Beauty Salon on Instagram">
+                            <i class="bi bi-instagram" aria-hidden="true"></i>
                         </a>
-                        <a href="https://facebook.com" target="_blank" aria-label="Facebook">
-                            <i class="bi bi-facebook"></i>
+                        <!-- FIXED: wrong Facebook URL (was facebook.com generic) → correct page URL -->
+                        <a href="https://www.facebook.com/p/Sonias-Beauty-Salon-and-Spa-61578722960860/" target="_blank"
+                            rel="noopener noreferrer" aria-label="Sonia's Beauty Salon on Facebook">
+                            <i class="bi bi-facebook" aria-hidden="true"></i>
                         </a>
-                        <a href="https://wa.me/14319771222" target="_blank" class="whatsapp-btn" aria-label="WhatsApp">
-                            <i class="bi bi-whatsapp"></i>
+                        <a href="https://wa.me/14319771222" target="_blank" rel="noopener noreferrer"
+                            class="whatsapp-btn" aria-label="Contact Sonia's on WhatsApp">
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Desktop Grid / Mobile Accordion -->
                 <div class="footer-columns">
-
-                    <!-- Column 2: Quick Links -->
                     <div class="footer-column">
-                        <button class="footer-toggle" onclick="toggleFooterSection(this)">
+                        <button class="footer-toggle" onclick="toggleFooterSection(this)" aria-expanded="false">
                             <span class="footer-heading">Quick Links</span>
-                            <i class="bi bi-chevron-down toggle-icon"></i>
+                            <i class="bi bi-chevron-down toggle-icon" aria-hidden="true"></i>
                         </button>
                         <div class="footer-content">
                             <ul class="footer-menu">
                                 <li><a href="/">Home</a></li>
                                 <li><a href="/about">About</a></li>
                                 <li><a href="/gallery">Gallery</a></li>
-                                <li><a href="/book-us">Book Now</a></li>
+                                <li><a href="/book-now">Book Now</a></li>
                                 <li><a href="/contact">Contact</a></li>
                             </ul>
                         </div>
                     </div>
 
-                    <!-- Column 4: Contact -->
                     <div class="footer-column">
-                        <button class="footer-toggle" onclick="toggleFooterSection(this)">
-                            <span class="footer-heading">Get In Touch</span>
-                            <i class="bi bi-chevron-down toggle-icon"></i>
+                        <button class="footer-toggle" onclick="toggleFooterSection(this)" aria-expanded="false">
+                            <span class="footer-heading">Salon Hours</span>
+                            <i class="bi bi-chevron-down toggle-icon" aria-hidden="true"></i>
                         </button>
                         <div class="footer-content">
-                            <ul class="footer-contact">
-                                <li>
-                                    <i class="bi bi-geo-alt"></i>
-                                    <span>205 Lucas Ave #122<br>Winnipeg, MB R2R 2S9</span>
-                                </li>
-                                <li>
-                                    <i class="bi bi-telephone"></i>
-                                    <a href="tel:+14319771222">+1 (431) 977-1222</a>
-                                </li>
-                                <li>
-                                    <i class="bi bi-envelope"></i>
-                                    <a href="mailto:soniasbeautysalon.Winnipeg@gmail.com">Email Us</a>
-                                </li>
-                            </ul>
+                            <div class="footer-hours-block">
+                                <div class="hours-row">
+                                    <span class="day">Mon - Sat</span>
+                                    <span>11:00 AM - 8:00 PM</span>
+                                </div>
+                                <div class="hours-row">
+                                    <span class="day">Sunday</span>
+                                    <span>12:00 PM - 5:00 PM</span>
+                                </div>
+                                <p class="open-status">Open 7 Days a Week</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer-column">
+                        <button class="footer-toggle" onclick="toggleFooterSection(this)" aria-expanded="false">
+                            <span class="footer-heading">Get In Touch</span>
+                            <i class="bi bi-chevron-down toggle-icon" aria-hidden="true"></i>
+                        </button>
+                        <div class="footer-content">
+                            <!-- FIXED: address tag wrapping contact info -->
+                            <address>
+                                <ul class="footer-contact">
+                                    <li>
+                                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                                        <span>205 Lucas Ave #122<br>Winnipeg, MB R2R 2S9</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-telephone" aria-hidden="true"></i>
+                                        <a href="tel:+14319771222">+1 (431) 977-1222</a>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                                        <!-- FIXED: "Email Us" text → actual email address for SEO/AEO -->
+                                        <a
+                                            href="mailto:soniasbeautysalon.Winnipeg@gmail.com">soniasbeautysalon.Winnipeg@gmail.com</a>
+                                    </li>
+                                </ul>
+                            </address>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <div class="footer-credits">
                     <p>&copy; 2026 Sonia's Beauty Salon & Spa</p>
                     <p class="rights-text">All Rights Reserved</p>
                 </div>
                 <div class="footer-logo-small">
-                    <img src="assets/image/logowehite.webp" alt="Sonia's Logo">
+                    <!-- FIXED: alt text + width/height added -->
+                    <img src="/assets/image/logowehite.webp" alt="Sonia's Beauty Salon logo" loading="lazy" width="80"
+                        height="32">
                 </div>
             </div>
-
         </div>
     </footer>
-    <!-- Bootstrap JS -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
         crossorigin="anonymous"></script>

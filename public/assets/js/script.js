@@ -78,7 +78,7 @@ async function loadGallery() {
 
             const overlay = document.createElement('div');
             overlay.className = 'gallery-overlay-new';
-            
+
             card.appendChild(media);
             card.appendChild(overlay);
             galleryGrid.appendChild(card);
@@ -130,7 +130,36 @@ function handleFooterResize() {
         });
     }
 }
+const scriptURL = 'https://script.google.com/macros/s/AKfycbya4kpiom1mWMaHkKMKUEPQnfvai8wszbPIf8PAAW3vhihVQr1esun-LUI6fpHe5EPM5w/exec';
+const form = document.getElementById('contactForm');
+const submitBtn = form.querySelector('button[type="submit"]');
+const btnText = submitBtn.querySelector('span');
 
+form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    // Luxury Feedback State
+    submitBtn.disabled = true;
+    btnText.innerText = "Processing Inquiry...";
+    submitBtn.style.opacity = "0.6";
+
+    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+        .then(response => {
+            btnText.innerText = "Inquiry Sent Successfully";
+            submitBtn.style.backgroundColor = "#b76e79";
+            form.reset();
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                btnText.innerText = "Send Message";
+                submitBtn.style.opacity = "1";
+            }, 5000);
+        })
+        .catch(error => {
+            btnText.innerText = "Error. Please call us.";
+            submitBtn.disabled = false;
+        });
+});
 // Run on load and resize
 
 window.addEventListener('load', handleFooterResize);

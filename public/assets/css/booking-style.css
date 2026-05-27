@@ -1,7 +1,3 @@
-/* ================================================
-   SONIA'S LUXURY BOOKING ENGINE - OPTIMIZED CSS
-   ================================================ */
-
 :root {
     --gold: #b76e79;
     --accent: #d4a574;
@@ -43,7 +39,6 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* SCROLLBAR STYLING */
 .scroll-stage::-webkit-scrollbar,
 .summary-items::-webkit-scrollbar,
 .category-nav::-webkit-scrollbar,
@@ -62,14 +57,12 @@ body {
     background: transparent;
 }
 
-/* Firefox */
 .scroll-stage,
 .summary-items {
     scrollbar-width: thin;
     scrollbar-color: var(--gold) transparent;
 }
 
-/* ========== PRELOADER ========== */
 .luxury-loader {
     position: fixed;
     inset: 0;
@@ -196,14 +189,12 @@ body {
     text-transform: uppercase;
 }
 
-/* ========== APP SHELL ========== */
 .app-shell {
     display: flex;
     height: 100vh;
     width: 100vw;
 }
 
-/* LEFT PANEL */
 .interaction-panel {
     flex: 1;
     display: flex;
@@ -279,7 +270,6 @@ body {
     transform: rotate(90deg);
 }
 
-/* SCROLL STAGE */
 .scroll-stage {
     flex: 1;
     overflow-y: auto;
@@ -296,7 +286,6 @@ body {
     position: relative;
 }
 
-/* STEP SECTIONS */
 .step-section {
     display: none;
     animation: fadeInUp 0.5s var(--ease-out);
@@ -361,7 +350,6 @@ body {
     gap: 0.75rem;
 }
 
-/* Staff Picker Modal */
 .staff-picker-modal {
     max-width: 700px !important;
     max-height: 85vh;
@@ -401,7 +389,6 @@ body {
     padding: 0;
 }
 
-/* Ensure staff cards work in modal */
 .slux-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -419,20 +406,9 @@ body {
     }
 }
 
-/* Desktop Fix: Show a hint that it's scrollable if using a mouse */
-@media (hover: hover) {
-    .category-nav {
-        cursor: grab;
-    }
-
-    .category-nav:active {
-        cursor: grabbing;
-    }
-}
 
 .category-nav::-webkit-scrollbar {
     display: none;
-    /* Hides scrollbar on Chrome/Safari */
 }
 
 .staff-service-block {
@@ -671,16 +647,12 @@ body {
 }
 
 .cat-btn {
-    /* THE MAGIC LINE: 0 means "Do not shrink", auto means "Fit the text" */
     flex: 0 0 auto;
 
     padding: 14px 28px;
-    /* Large, premium feel */
     font-size: 1rem;
-    /* Readable size */
     font-weight: 700;
     white-space: nowrap;
-    /* Forces text to stay on one line */
     border-radius: 50px;
     border: 1.5px solid var(--gray-200);
     background: var(--white);
@@ -702,23 +674,61 @@ body {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
-.category-nav {
+
+.slots-loading {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.booking-error-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #222;
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 12px;
     display: flex;
-    gap: 0.75rem;
+    align-items: center;
+    gap: 10px;
+    z-index: 99999;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+}
 
-    overflow-x: auto;
-    overflow-y: hidden;
+.booking-error-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-    -webkit-overflow-scrolling: touch;
+.slot-skeleton {
+    height: 52px;
+    border-radius: 12px;
+    background: #f1f1f1;
+    animation: pulse 1.2s infinite;
+}
 
-    scrollbar-width: none;
-    padding-bottom: 0.5rem;
+@keyframes pulse {
+    0% {
+        opacity: .5
+    }
+
+    50% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: .5
+    }
 }
 
 .category-nav::-webkit-scrollbar {
     display: none;
 }
-/* SERVICE CARDS */
+
 .services-container {
     display: flex;
     flex-direction: column;
@@ -727,7 +737,7 @@ body {
     width: 100%;
     overflow-x: hidden;
 }
-/* --- SERVICE CARD REFINEMENT --- */
+
 .service-card {
     width: 100%;
     max-width: 100%;
@@ -759,7 +769,6 @@ body {
 
 .service-card.selected {
     background: #fdfaf4;
-    /* Very light cream/gold tint instead of black */
     border-color: var(--gold);
     border-width: 1.5px;
 }
@@ -820,7 +829,6 @@ body {
 .service-description {
     font-size: 0.875rem;
     color: var(--gray-700);
-    /* Darker for readability */
     line-height: 1.4;
     margin-top: 4px;
 }
@@ -846,7 +854,6 @@ body {
     color: var(--gold);
 }
 
-/* ========== STEP 2: PER-SERVICE STAFF CARDS (MOBILE FIXED) ========== */
 #step2 {
     position: relative;
     z-index: 1;
@@ -923,7 +930,6 @@ body {
     line-height: 1.5;
 }
 
-/* CALENDAR */
 .calendar-wrapper {
     margin-bottom: 2.5rem;
 }
@@ -1026,7 +1032,6 @@ body {
     cursor: not-allowed;
 }
 
-/* ========== STEP 4: FORM & SQUARE STYLES ========== */
 .booking-form {
     margin-top: 2rem;
 }
@@ -1055,7 +1060,6 @@ body {
     box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.1);
 }
 
-/* Cancellation Policy Box */
 .cancellation-policy {
     background: var(--gray-100);
     padding: 18px 20px;
@@ -1083,7 +1087,6 @@ body {
     color: var(--gray-500);
 }
 
-/* Phone Input Group */
 .phone-input-wrapper {
     display: flex;
     gap: 8px;
@@ -1116,7 +1119,6 @@ body {
     flex: 1;
 }
 
-/* Appointment Summary Block */
 .appointment-summary-block {
     background: var(--gray-100);
     padding: 24px;
@@ -1143,7 +1145,6 @@ body {
     margin: 10px 0;
 }
 
-/* SUMMARY PANEL (RIGHT) */
 .summary-panel {
     width: 440px;
     height: 100%;
@@ -1317,7 +1318,6 @@ body {
     gap: 0.4rem;
 }
 
-/* MOBILE BOTTOM BAR */
 .mobile-bottom-bar {
     display: none;
     position: fixed;
@@ -1371,7 +1371,6 @@ body {
     color: var(--gray-500);
 }
 
-/* MOBILE DRAWER */
 .mobile-drawer {
     position: fixed;
     bottom: 0;
@@ -1430,7 +1429,6 @@ body {
     cursor: pointer;
 }
 
-/* ========== RESPONSIVE DESIGN ========== */
 @media (max-width: 1100px) {
     .summary-panel {
         display: none !important;
@@ -1474,7 +1472,6 @@ body {
         grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
     }
 
-    /* Step 2 Staff Cards Mobile - FIXED */
     .service-staff-card {
         flex-direction: column;
         align-items: stretch;
@@ -1499,7 +1496,6 @@ body {
         font-size: 16px;
     }
 
-    /* Step 4 Square Styles Mobile */
     .phone-input-wrapper {
         flex-direction: column;
     }
@@ -1518,7 +1514,6 @@ body {
     }
 }
 
-/* MOBILE OPTIMIZATIONS */
 @media (max-width: 768px) {
 
     .service-card {
@@ -1557,7 +1552,6 @@ body {
     display: none !important;
 }
 
-/* ========== LUXURY SUCCESS MODAL ========== */
 .luxury-modal-overlay {
     position: fixed;
     inset: 0;
@@ -1804,7 +1798,6 @@ body {
     margin: 0;
 }
 
-/* Modal Mobile Responsive */
 @media (max-width: 768px) {
     .luxury-modal {
         padding: 2rem 1.5rem;
@@ -1843,9 +1836,7 @@ body {
     }
 }
 
-/* MOBILE OPTIMIZATIONS */
 
-/* MOBILE OPTIMIZATIONS */
 @media (max-width: 480px) {
     .service-card {
         padding: 1.25rem;
@@ -1854,19 +1845,16 @@ body {
     .service-name {
         font-size: 1rem;
         padding-right: 40px;
-        /* Leave room for price if needed */
     }
 
     .category-nav {
         margin-left: -1.25rem;
-        /* Bleed to edges */
         margin-right: -1.25rem;
         padding-left: 1.25rem;
         padding-right: 1.25rem;
     }
 }
 
-/* TIME GROUPING STYLES */
 .time-group {
     margin-bottom: 2rem;
     border-bottom: 1px solid var(--gray-100);
@@ -1917,11 +1905,75 @@ body {
     cursor: pointer;
 }
 
-/* Add a line about CDT / Timezone */
 .timezone-notice {
     font-size: 0.75rem;
     color: var(--gray-500);
     margin-bottom: 1rem;
+}
+
+.stripe-card-wrapper {
+    padding: 0.95rem;
+}
+
+.mobile-drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 199;
+}
+
+/* ==================== DISABLED TIME SLOT STYLING ==================== */
+
+.time-slot.disabled {
+    opacity: 0.4 !important;
+    background: var(--gray-200) !important;
+    color: var(--gray-400) !important;
+    border-color: var(--gray-300) !important;
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+    filter: blur(0.5px);
+}
+
+.time-slot.disabled:hover {
+    border-color: var(--gray-300) !important;
+    background: var(--gray-200) !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.booked-label {
+    display: block !important;
+    font-size: 0.65rem !important;
+    margin-top: 2px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    color: var(--gray-500) !important;
+    text-transform: uppercase;
+}
+/* Optional: Add a visual indicator (strikethrough or overlay) */
+.time-slot.disabled::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: var(--gray-400);
+    transform: translateY(-50%);
+}
+
+.mobile-drawer-backdrop.open {
+    display: block;
+}
+
+.stripe-card-wrapper:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.1);
+}
+
+#card-element {
+    width: 100%;
 }
 
 @media (max-width: 768px) {
@@ -1939,27 +1991,27 @@ body {
     }
 }
 
+/* DESKTOP: wrap into rows */
 .category-nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.75rem;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
     width: 100%;
-
     padding-bottom: 0.5rem;
+    overflow: visible;
+}
 
-    -webkit-overflow-scrolling: touch;
-
-    scrollbar-width: none;
+@media (max-width: 768px) {
+    .category-nav {
+        flex-wrap: wrap;
+        overflow: visible;
+    }
 }
 
 .category-nav::-webkit-scrollbar {
     display: none;
 }
 
-/* FIX MOBILE OVERFLOW */
 @media (max-width: 768px) {
 
     .service-card {

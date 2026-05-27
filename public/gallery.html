@@ -15,6 +15,16 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="/assets/css/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L8GCNNDXYY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-L8GCNNDXYY');
+</script>
+
 </head>
 
 <body>
@@ -136,19 +146,21 @@
     <!-- FOOTER -->
     <footer class="luxury-footer">
         <div class="container">
+
+            <!-- Mobile: Collapsible Sections / Desktop: Normal Grid -->
             <div class="footer-main">
 
+                <!-- Column 1: Brand & Social (Always Visible) -->
                 <div class="footer-brand-section">
                     <h3 class="footer-logo">SONIA'S</h3>
-                    <p class="footer-tagline">Precision  & luxury beauty treatments in Winnipeg.</p>
+                    <p class="footer-tagline">Precision & luxury beauty treatments in Winnipeg.</p>
 
                     <div class="footer-social-links">
                         <a href="https://www.instagram.com/soniasbeautysalonandspa/" target="_blank"
                             aria-label="Instagram">
                             <i class="bi bi-instagram"></i>
                         </a>
-                        <a href="https://www.facebook.com/p/Sonias-Beauty-Salon-and-Spa-61578722960860/" target="_blank"
-                            aria-label="Facebook">
+                        <a href="https://facebook.com" target="_blank" aria-label="Facebook">
                             <i class="bi bi-facebook"></i>
                         </a>
                         <a href="https://wa.me/14319771222" target="_blank" class="whatsapp-btn" aria-label="WhatsApp">
@@ -157,7 +169,10 @@
                     </div>
                 </div>
 
+                <!-- Desktop Grid / Mobile Accordion -->
                 <div class="footer-columns">
+
+                    <!-- Column 2: Quick Links -->
                     <div class="footer-column">
                         <button class="footer-toggle" onclick="toggleFooterSection(this)">
                             <span class="footer-heading">Quick Links</span>
@@ -173,7 +188,34 @@
                             </ul>
                         </div>
                     </div>
+                    <!-- Column 3: Working Hours -->
+                    <div class="footer-column">
+                        <button class="footer-toggle" onclick="toggleFooterSection(this)">
+                            <span class="footer-heading">Salon Hours</span>
+                            <i class="bi bi-chevron-down toggle-icon"></i>
+                        </button>
 
+                        <div class="footer-content">
+                            <div class="footer-hours-block">
+
+                                <div class="hours-row">
+                                    <span class="day">Mon - Sat</span>
+                                    <span>11:00 AM - 8:00 PM</span>
+                                </div>
+
+                                <div class="hours-row">
+                                    <span class="day">Sunday</span>
+                                    <span>12:00 PM - 5:00 PM</span>
+                                </div>
+
+                                <p class="open-status">
+                                    Open 7 Days a Week
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Column 4: Contact -->
                     <div class="footer-column">
                         <button class="footer-toggle" onclick="toggleFooterSection(this)">
                             <span class="footer-heading">Get In Touch</span>
@@ -191,25 +233,25 @@
                                 </li>
                                 <li>
                                     <i class="bi bi-envelope"></i>
-                                    <a
-                                        href="mailto:soniasbeautysalon.Winnipeg@gmail.com">soniasbeautysalon.Winnipeg@gmail.com</a>
+                                    <a href="mailto:soniasbeautysalon.Winnipeg@gmail.com">Email Us</a>
                                 </li>
                             </ul>
                         </div>
                     </div>
                 </div>
-
             </div>
 
+            <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <div class="footer-credits">
-                    <p>&copy; 2025 Sonia's Beauty Salon & Spa</p>
+                    <p>&copy; 2026 Sonia's Beauty Salon & Spa</p>
                     <p class="rights-text">All Rights Reserved</p>
                 </div>
                 <div class="footer-logo-small">
                     <img src="/assets/image/logowehite.webp" alt="Sonia's Logo">
                 </div>
             </div>
+
         </div>
     </footer>
 

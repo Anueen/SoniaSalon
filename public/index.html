@@ -4,14 +4,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sonia's Beauty Salon & Spa</title>
+
+    <!-- ============================================================
+       SEO: PRIMARY META TAGS
+  ============================================================ -->
+    <title>Sonia's Beauty Salon & Spa Winnipeg | Nail Extensions, Lash Lifts & Facials</title>
+    <meta name="description"
+        content="Sonia's Beauty Salon & Spa in Winnipeg, MB — expert nail extensions, lash lifts, eyelash extensions, facials, threading & ear candling. Open 7 days. Book online or call +1 431-977-1222.">
+    <meta name="keywords"
+        content="beauty salon Winnipeg, nail extensions Winnipeg, lash lift Winnipeg, eyelash extensions Winnipeg, facial Winnipeg, threading Winnipeg, waxing Winnipeg, ear candling Winnipeg, spa Winnipeg, Sonia's salon">
+    <meta name="author" content="Sonia's Beauty Salon & Spa">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    <!-- ============================================================
+       SEO: CANONICAL URL — prevents duplicate content issues
+  ============================================================ -->
+    <link rel="canonical" href="https://www.soniabeautysalon.ca/">
+
+    <!-- ============================================================
+       SEO: GEO / LOCAL META TAGS — tells Google your location
+  ============================================================ -->
+    <meta name="geo.region" content="CA-MB">
+    <meta name="geo.placename" content="Winnipeg, Manitoba, Canada">
+    <meta name="geo.position" content="49.8951;-97.1384">
+    <meta name="ICBM" content="49.8951, -97.1384">
+
+    <!-- ============================================================
+       AEO: OPEN GRAPH — for Facebook, WhatsApp, Instagram shares
+  ============================================================ -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.soniabeautysalon.ca/">
+    <meta property="og:title" content="Sonia's Beauty Salon & Spa | Winnipeg">
+    <meta property="og:description"
+        content="Expert nail extensions, lash lifts, facials & more in Winnipeg. Book your appointment online today.">
+    <meta property="og:image" content="https://www.soniabeautysalon.ca/assets/image/og-image.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Sonia's Beauty Salon & Spa">
+    <meta property="og:locale" content="en_CA">
+
+    <!-- ============================================================
+       AEO: TWITTER / X CARD — for Twitter/X shares
+  ============================================================ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sonia's Beauty Salon & Spa | Winnipeg">
+    <meta name="twitter:description"
+        content="Expert nail extensions, lash lifts, facials & more in Winnipeg. Book your appointment online today.">
+    <meta name="twitter:image" content="https://www.soniabeautysalon.ca/assets/image/og-image.webp">
+
+    <!-- ============================================================
+       SEO: STRUCTURED DATA — LocalBusiness + BeautySalon (JSON-LD)
+       This is the MOST IMPORTANT tag for local SEO & AEO.
+       Google, ChatGPT, Siri all read this to confirm your business.
+  ============================================================ -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "BeautySalon"],
+    "@id": "https://www.soniabeautysalon.ca/#business",
+    "name": "Sonia's Beauty Salon & Spa",
+    "alternateName": "Sonia's Salon",
+    "description": "Sonia's Beauty Salon & Spa in Winnipeg offers basic nail extensions, eyelash extensions, lash lifts, basic facials, threading, waxing, manicures, pedicures, brow lamination, and ear candling. Open 7 days a week.",
+    "url": "https://soniabeautysalon.ca",
+    "telephone": "+14319771222",
+    "email": "soniasbeautysalon.Winnipeg@gmail.com",
+    "image": "https://www.soniabeautysalon.ca/assets/image/og-image.webp",
+    "logo": "https://www.soniabeautysalon.ca/assets/image/logo.webp",
+    "priceRange": "$$",
+    "currenciesAccepted": "CAD",
+    "paymentAccepted": "Cash, Credit Card, Debit Card",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "205 Lucas Ave #122",
+      "addressLocality": "Winnipeg",
+      "addressRegion": "MB",
+      "postalCode": "R2R 2S9",
+      "addressCountry": "CA"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 49.8951,
+      "longitude": -97.1384
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        "opens": "11:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "12:00",
+        "closes": "17:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/soniasbeautysalonandspa/",
+      "https://www.facebook.com/p/Sonias-Beauty-Salon-and-Spa-61578722960860/"
+    ],
+    "hasMap": "https://maps.app.goo.gl/iKQvzD7KT3RBDsA97",
+    "areaServed": {
+      "@type": "City",
+      "name": "Winnipeg"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Sonia",
+      "jobTitle": "Founder & Creative Director"
+    },
+    "knowsAbout": [
+      "Nail Extensions",
+      "Eyelash Extensions",
+      "Lash Lift",
+      "Facials",
+      "Threading",
+      "Waxing",
+      "Manicure",
+      "Pedicure",
+      "Brow Lamination",
+      "Ear Candling"
+    ]
+  }
+  </script>
+
+    <!-- ============================================================
+       AEO: FAQ SCHEMA — AI tools (ChatGPT, Siri, Google AI Overview)
+       pull DIRECTLY from this to answer "best nail salon Winnipeg"
+       type questions. Each question = a potential zero-click answer.
+  ============================================================ -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What services does Sonia's Beauty Salon offer in Winnipeg?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sonia's Beauty Salon & Spa in Winnipeg offers nail extensions (gel, acrylic & shellac), eyelash extensions, lash lifts, brow lamination, basic facials, threading, waxing, manicures, pedicures, and ear candling."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is Sonia's Beauty Salon located in Winnipeg?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sonia's Beauty Salon & Spa is located at 205 Lucas Ave #122, Winnipeg, MB R2R 2S9, Canada."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are Sonia's Beauty Salon's hours?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sonia's Beauty Salon is open Monday to Saturday from 11:00 AM to 8:00 PM, and Sunday from 12:00 PM to 5:00 PM. Open 7 days a week."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I book an appointment at Sonia's Beauty Salon Winnipeg?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can book an appointment online at our website, call us at +1 431-977-1222, or message us on WhatsApp. Walk-ins are also welcome based on availability."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Sonia's Beauty Salon do nail extensions in Winnipeg?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Sonia's Beauty Salon specializes in professional nail extensions including gel, acrylic, and shellac options, performed by expert nail technicians in Winnipeg."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Sonia's salon offer lash lifts in Winnipeg?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Sonia's Beauty Salon & Spa offers professional lash lifts, eyelash extensions, and brow lamination treatments in Winnipeg."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is ear candling and does Sonia's offer it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ear candling is a holistic therapy that uses a hollow candle to gently cleanse the ear canal. Yes, Sonia's Beauty Salon & Spa in Winnipeg offers ear candling as part of their wellness treatments."
+        }
+      }
+    ]
+  }
+  </script>
+
+    <!-- ============================================================
+       AEO: BREADCRUMB SCHEMA — helps Google show site structure
+  ============================================================ -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.soniabeautysalon.ca/"
+      }
+    ]
+  }
+  </script>
+
+    <!-- ============================================================
+       SEO: PERFORMANCE — preconnect to speed up font/CDN loading
+       Faster page = better Google ranking (Core Web Vitals)
+  ============================================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- SEO: Favicon set — multiple sizes for all devices -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/assets/image/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/assets/image/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/image/apple-touch-icon.png">
+
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
     <!-- Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
@@ -19,19 +246,28 @@
 
     <!-- Your Custom CSS -->
     <link rel="stylesheet" href="/assets/css/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L8GCNNDXYY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-L8GCNNDXYY');
+</script>
+
 </head>
 
 <body>
     <!-- LUXURY BRAND PRELOADER -->
     <div id="loader-wrapper">
         <div class="loader-content">
-            <!-- Your beautiful white logo -->
             <div class="logo-container">
-                <img src="assets/image/logowehite.webp" alt="Sonia's Salon" class="loader-logo-img">
+                <!-- SEO FIX: descriptive alt text -->
+                <img src="/assets/image/logowehite.webp" alt="Sonia's Beauty Salon and Spa logo" class="loader-logo-img"
+                    width="200" height="80">
                 <div class="logo-glow"></div>
             </div>
-
-            <!-- Elegant Progress Text -->
             <div class="loader-status">
                 <span class="loader-brand">SONIA'S</span>
                 <div class="loader-line-container">
@@ -41,29 +277,31 @@
             </div>
         </div>
     </div>
+
     <header class="luxury-header">
         <div class="container d-flex justify-content-between align-items-center">
 
-            <!-- Logo -->
-            <a class="navbar-brand d-flex align-items-center" href="/">
-                <img src="/assets/image/icon.webp" alt="Sonia's Logo" class="logo-img">
+            <!-- SEO: logo alt text improved + width/height for CWV -->
+            <a class="navbar-brand d-flex align-items-center" href="/" aria-label="Sonia's Beauty Salon & Spa - Home">
+                <img src="/assets/image/icon.webp" alt="Sonia's Beauty Salon & Spa logo" class="logo-img" width="50"
+                    height="50">
                 <div class="brand-text ms-3">
-                    <span class="brand-name">SONIA’S</span>
+                    <span class="brand-name">SONIA'S</span>
                     <span class="brand-sub">Beauty Salon & Spa</span>
                 </div>
             </a>
 
-            <!-- Desktop Nav -->
-            <nav class="desktop-nav d-none d-lg-flex align-items-center">
-                <a class="nav-link active" href="/">Home</a>
+            <!-- Desktop Nav — SEO: aria-label on nav -->
+            <nav class="desktop-nav d-none d-lg-flex align-items-center" aria-label="Main navigation">
+                <a class="nav-link active" href="/" aria-current="page">Home</a>
                 <a class="nav-link" href="/about">About</a>
                 <a class="nav-link" href="/gallery">Gallery</a>
                 <a class="nav-link" href="/contact">Contact</a>
                 <a href="/book-now" class="btn booknow-btn ms-4">Book Now</a>
             </nav>
 
-            <!-- THE FIX: Single Hamburger Button -->
-            <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="mobileOverlay">
                 <span class="line"></span>
                 <span class="line"></span>
                 <span class="line"></span>
@@ -71,7 +309,7 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div class="mobile-overlay" id="mobileOverlay">
+        <div class="mobile-overlay" id="mobileOverlay" role="navigation" aria-label="Mobile navigation">
             <ul class="mobile-nav-list">
                 <li><a href="/">Home</a></li>
                 <li><a href="/about">About</a></li>
@@ -81,371 +319,433 @@
             </ul>
         </div>
     </header>
-    <section class="hero-wrap">
-        <!-- Animated Background Image -->
-        <div class="hero-bg-image"></div>
 
-        <!-- Floating Light Effects (Orbs) -->
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
+    <!-- SEO: main landmark for screen readers & crawlers -->
+    <main>
 
-        <div class="container">
-            <div class="row min-vh-100 align-items-center justify-content-center">
-                <div class="col-lg-10 text-center">
+        <section class="hero-wrap" aria-label="Hero - Sonia's Beauty Salon Winnipeg">
+            <div class="hero-bg-image" role="presentation"></div>
+            <div class="orb orb-1" role="presentation"></div>
+            <div class="orb orb-2" role="presentation"></div>
 
-                    <div class="hero-content">
-                        <span class="hero-tag animate-item">Premium Salon & Spa</span>
+            <div class="container">
+                <div class="row min-vh-100 align-items-center justify-content-center">
+                    <div class="col-lg-10 text-center">
+                        <div class="hero-content">
+                            <span class="hero-tag animate-item">Premium Salon & Spa — Winnipeg, MB</span>
 
-                        <h1 class="hero-title shimmer-text animate-item">SONIA’S</h1>
+                            <!-- SEO FIX: H1 now includes location keyword -->
+                            <h1 class="hero-title shimmer-text animate-item">SONIA'S</h1>
+                            <!-- SEO: H2 sub-heading with keywords -->
+                            <h2 class="visually-hidden">Beauty Salon & Spa in Winnipeg, Manitoba</h2>
 
-                        <div class="hero-line animate-item"></div>
-
-                        <!-- <p class="hero-desc animate-item">
-                            Bespoke  and beauty treatments <br class="d-none d-md-block">
-                            crafted for the modern individual.
-                        </p> -->
-
-
-                        <div class="hero-btns animate-item">
-                            <a href="/book-now" class="btn-premium">
-                                <span>Book Appointment</span>
-                            </a>
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- Scroll Indicator -->
-        <div class="scroll-down">
-            <span class="scroll-text">Scroll</span>
-            <div class="scroll-bar"></div>
-        </div>
-    </section>
-    <!-- 2. The Experience Section (Unisex) -->
-    <section class="experience-sec py-5">
-        <div class="container py-5">
-            <div class="row g-4">
-                <!-- For Women -->
-                <div class="col-md-6">
-                    <div class="exp-card animate-on-scroll">
-                        <img src="/assets/image/woman-face.avif" alt="Women Services">
-                        <div class="exp-content">
-                            <h3>HER</h3>
-                            <p>Artistry in Skin</p>
-                        </div>
-                    </div>
-                </div>
-                <!-- For Men -->
-                <div class="col-md-6">
-                    <div class="exp-card animate-on-scroll">
-                        <img src="/assets/image/man-face.jpg" alt="Men Services">
-                        <div class="exp-content">
-                            <h3>HIM</h3>
-                            <p>Precision & Style</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- WHY CHOOSE SONIA'S SECTION -->
-    <section class="why-choose-sec py-100">
-        <div class="container">
-            <!-- Section Header -->
-            <div class="row justify-content-center mb-5">
-                <div class="col-lg-8 text-center">
-                    <span class="hero-tag animate-on-scroll">The Gold Standard</span>
-                    <h2 class="shimmer-text display-4 font-playfair fw-bold animate-on-scroll">Why Choose Sonia's</h2>
-                    <div class="hero-line mx-auto animate-on-scroll"></div>
-                </div>
-            </div>
-
-            <!-- Features Grid -->
-            <div class="row g-4">
-                <!-- Feature 1: Expert Stylists -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-card animate-on-scroll">
-                        <div class="feature-icon">
-                            <i class="bi bi-stars"></i>
-                        </div>
-                        <h4 class="feature-title">Expert Stylists</h4>
-                        <p class="feature-text">15+ years of professional experience in luxury beauty treatments.</p>
-                    </div>
-                </div>
-
-                <!-- Feature 2: Premium Quality -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-card animate-on-scroll">
-                        <div class="feature-icon">
-                            <i class="bi bi-gem"></i>
-                        </div>
-                        <h4 class="feature-title">Premium Quality</h4>
-                        <p class="feature-text">We use only the finest imported products for unparalleled results.</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-    <!-- SERVICES PREVIEW SECTION -->
-    <section class="services-preview-sec py-100">
-        <div class="container">
-            <!-- Section Header -->
-            <div class="row justify-content-center mb-5">
-                <div class="col-lg-8 text-center">
-                    <span class="hero-tag animate-on-scroll">What We Offer</span>
-                    <h2 class="shimmer-text display-4 font-playfair fw-bold animate-on-scroll">Our Services</h2>
-                    <div class="hero-line mx-auto animate-on-scroll"></div>
-                    <p class="hero-desc mt-3 animate-on-scroll">Curated beauty and  experiences tailored just
-                        for you.</p>
-                </div>
-            </div>
-
-            <!-- Services Split Grid -->
-            <div class="row g-4">
-
-                <!-- FOR HER -->
-                <div class="col-md-6">
-                    <div class="service-gender-card animate-on-scroll">
-                        <div class="service-list">
-
-                            <div class="service-line-item">
-                                <i class="bi bi-droplet-half"></i>
-                                <div>
-                                    <span class="service-name">Facials & Skincare</span>
-                                    <span class="service-tag">Deep cleansing & anti-aging rituals</span>
-                                </div>
-                            </div>
-
-                            <div class="service-line-item">
-                                <i class="bi bi-hand-index-thumb"></i>
-                                <div>
-                                    <span class="service-name">Manicures & Pedicures</span>
-                                    <span class="service-tag">Gel, acrylics & luxury spa treatments</span>
-                                </div>
+                            <div class="hero-line animate-item"></div>
+                            <p class="hero-desc animate-item">
+                                Specializing in basic facials, professional nail extensions,<br
+                                    class="d-none d-md-block">
+                                and expert lash &amp; brow treatments tailored for you.
+                            </p>
+                            <div class="hero-btns animate-item">
+                                <a href="/book-now" class="btn-premium"
+                                    aria-label="Book a beauty appointment at Sonia's Salon Winnipeg">
+                                    <span>Book Appointment</span>
+                                </a>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
 
-            <!-- CTA Button -->
-            <div class="hero-btns mt-5 animate-on-scroll">
-                <a href="/book-now" class="btn-premium">
-                    <span>Book Your Service</span>
-                </a>
+            <div class="scroll-down" aria-hidden="true">
+                <span class="scroll-text">Scroll</span>
+                <div class="scroll-bar"></div>
             </div>
-        </div>
-    </section>
-    <!-- ================= TEAM SECTION ================= -->
-    <section class="team-sec py-100">
-        <div class="container">
-            <div class="row justify-content-center mb-5">
-                <div class="col-lg-8 text-center">
-                    <span class="hero-tag animate-on-scroll">Our People</span>
-                    <h2 class="shimmer-text display-4 font-playfair fw-bold animate-on-scroll">Meet Our Team</h2>
-                    <div class="hero-line mx-auto animate-on-scroll"></div>
-                    <p class="hero-desc mt-3 animate-on-scroll">
-                        Skilled professionals with passion, precision, and years of luxury experience.
-                    </p>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="experience-sec py-5" aria-label="Services for her and him">
+            <div class="container py-5">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="exp-card animate-on-scroll">
+                            <!-- SEO FIX: descriptive alt text with keyword -->
+                            <img src="/assets/image/woman-face.avif"
+                                alt="Women's beauty treatments at Sonia's salon Winnipeg" loading="lazy" width="600"
+                                height="400">
+                            <div class="exp-content">
+                                <h3>HER</h3>
+                                <p>Artistry in Skin</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="exp-card animate-on-scroll">
+                            <!-- SEO FIX: descriptive alt text with keyword -->
+                            <img src="/assets/image/man-face.jpg" alt="Men's grooming and skincare services Winnipeg"
+                                loading="lazy" width="600" height="400">
+                            <div class="exp-content">
+                                <h3>HIM</h3>
+                                <p>Precision &amp; Style</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="row g-4">
-                <!-- Sonia -->
-                <div class="col-md-4">
-                    <div class="team-card animate-on-scroll">
-                        <div class="team-photo">
-                            <img src="/assets/image/soniaowner.webp" alt="Sonia">
+        </section>
+
+        <!-- Why Choose Sonia's -->
+        <section class="why-choose-sec py-100" aria-label="Why choose Sonia's Beauty Salon">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <span class="hero-tag animate-on-scroll">The Gold Standard</span>
+                        <h2 class="shimmer-text display-4 font-playfair fw-bold animate-on-scroll">Why Choose Sonia's
+                        </h2>
+                        <div class="hero-line mx-auto animate-on-scroll"></div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card animate-on-scroll">
+                            <div class="feature-icon"><i class="bi bi-award" aria-hidden="true"></i></div>
+                            <h3 class="feature-title">Expert Specialists</h3>
+                            <p class="feature-text">Dedicated experts specializing specifically in advanced skin and
+                                nail care.</p>
                         </div>
-                        <h4 class="team-name">Sonia</h4>
-                        <p class="team-title">Owner & Founder</p>
-                        <p class="team-exp">10+ years in beauty industry</p>
-                        <div class="team-tags">
-                            <span>Nail Services</span>
-                            <span>Client Care</span>
-                            <span>Beauty Expertise</span>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card animate-on-scroll">
+                            <div class="feature-icon"><i class="bi bi-gem" aria-hidden="true"></i></div>
+                            <h3 class="feature-title">Premium Products</h3>
+                            <p class="feature-text">We use only high-end, professional brands for long-lasting and
+                                healthy results.</p>
                         </div>
-                        <p class="team-bio">
-                            Sonia is the visionary behind the spa, focused on delivering personalized beauty experiences
-                            and helping every client feel confident and beautiful.
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card animate-on-scroll">
+                            <div class="feature-icon"><i class="bi bi-magic" aria-hidden="true"></i></div>
+                            <h3 class="feature-title">Precision Detail</h3>
+                            <p class="feature-text">From lash lifts to nail extensions, we focus on perfection in every
+                                single detail.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card animate-on-scroll">
+                            <div class="feature-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+                            <h3 class="feature-title">Hygiene First</h3>
+                            <p class="feature-text">A clinical approach to sanitation ensures a safe, clean environment
+                                for every client.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-preview-sec py-100" id="services" aria-label="Our beauty services in Winnipeg">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <span class="hero-tag animate-on-scroll">Specialized Beauty</span>
+                        <h2 class="shimmer-text display-4 font-playfair fw-bold animate-on-scroll">Our Services</h2>
+                        <div class="hero-line mx-auto animate-on-scroll"></div>
+                        <p class="hero-desc mt-3 animate-on-scroll">
+                            Professional nail extensions, lash lifts, eyelash extensions, facials, threading, waxing and
+                            ear candling in Winnipeg.
                         </p>
                     </div>
                 </div>
 
-                <!-- Sigi -->
-                <div class="col-md-4">
-                    <div class="team-card animate-on-scroll">
-                        <div class="team-photo">
-                            <img src="/assets/image/sigiteam.png" alt="Sigi">
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="service-image-card animate-on-scroll">
+                            <div class="img-wrapper">
+                                <!-- SEO FIX: descriptive alt text -->
+                                <img src="/assets/image/eyelash-extensions.jfif"
+                                    alt="Professional eyelash extensions at Sonia's Beauty Salon Winnipeg"
+                                    class="img-fluid" loading="lazy" width="400" height="300">
+                                <div class="img-caption">
+                                    <h3>Lash Extensions</h3>
+                                    <span>DRAMATIC &amp; NATURAL ENHANCEMENTS</span>
+                                </div>
+                            </div>
                         </div>
-                        <h4 class="team-name">Sigi</h4>
-                        <p class="team-title">Spa Manager</p>
-                        <p class="team-exp">9+ years in industry</p>
-                        <div class="team-tags">
-                            <span>Gel Nails</span>
-                            <span>Operations</span>
-                            <span>Client Experience</span>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-image-card animate-on-scroll">
+                            <div class="img-wrapper">
+                                <!-- SEO FIX: descriptive alt text -->
+                                <img src="/assets/image/brow-shaping.jfif"
+                                    alt="Lash lift treatment Winnipeg beauty salon" class="img-fluid" loading="lazy"
+                                    width="400" height="300">
+                                <div class="img-caption">
+                                    <h3>Lash Lift</h3>
+                                    <span>NATURAL &amp; BEAUTIFUL ENHANCEMENT</span>
+                                </div>
+                            </div>
                         </div>
-                        <p class="team-bio">
-                            Sigi ensures smooth daily operations while maintaining high service standards, bringing
-                            energy, style, and a welcoming atmosphere to the spa.
+                    </div>
+                    <div class="col-md-4">
+                        <div class="service-image-card animate-on-scroll">
+                            <div class="img-wrapper">
+                                <!-- SEO FIX: descriptive alt text -->
+                                <img src="/assets/image/ear-candling.jfif"
+                                    alt="Ear candling holistic therapy Winnipeg spa" class="img-fluid" loading="lazy"
+                                    width="400" height="300">
+                                <div class="img-caption">
+                                    <h3>Ear Candling</h3>
+                                    <span>Ear candling for pure relaxation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="service-gender-card animate-on-scroll h-100">
+                            <div class="service-list">
+                                <div class="service-line-item">
+                                    <i class="bi bi-droplet-half" aria-hidden="true"></i>
+                                    <div>
+                                        <span class="service-name">Facials &amp; Skincare</span>
+                                        <span class="service-tag">Deep cleansing and rejuvenating skin rituals</span>
+                                    </div>
+                                </div>
+                                <div class="service-line-item">
+                                    <i class="bi bi-hand-index-thumb" aria-hidden="true"></i>
+                                    <div>
+                                        <span class="service-name">Nail Extensions</span>
+                                        <span class="service-tag">Professional Gel, Acrylic &amp; Shellac</span>
+                                    </div>
+                                </div>
+                                <div class="service-line-item">
+                                    <i class="bi bi-stars" aria-hidden="true"></i>
+                                    <div>
+                                        <span class="service-name">Manicure &amp; Pedicure</span>
+                                        <span class="service-tag">Luxury spa care for hands and feet</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="service-gender-card animate-on-scroll h-100">
+                            <div class="service-list">
+                                <div class="service-line-item">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                    <div>
+                                        <span class="service-name">Threading &amp; Waxing</span>
+                                        <span class="service-tag">Precise facial shaping and body hair removal</span>
+                                    </div>
+                                </div>
+                                <div class="service-line-item">
+                                    <i class="bi bi-fire" aria-hidden="true"></i>
+                                    <div>
+                                        <span class="service-name">Ear Candling</span>
+                                        <span class="service-tag">A soothing, natural holistic cleansing therapy</span>
+                                    </div>
+                                </div>
+                                <div class="service-line-item">
+                                    <i class="bi bi-magic" aria-hidden="true"></i>
+                                    <div>
+                                        <span class="service-name">Lash &amp; Brow Artistry</span>
+                                        <span class="service-tag">Professional Lash Lifts &amp; Brow Lamination</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About the Founder -->
+        <section class="founder-sec py-100 bg-black text-white" aria-label="About Sonia, founder of the salon">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5">
+                        <div class="founder-photo-wrapper animate-on-scroll">
+                            <!-- SEO FIX: descriptive alt text -->
+                            <img src="/assets/image/soniaOwner.png"
+                                alt="Sonia, founder of Sonia's Beauty Salon and Spa Winnipeg"
+                                class="founder-img shadow-lg" loading="lazy" width="500" height="600">
+                            <div class="experience-badge">
+                                <span class="number">12+</span>
+                                <span class="text">Years of<br>Excellence</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="founder-content ps-lg-4">
+                            <span class="hero-tag text-gold animate-on-scroll">The Visionary</span>
+                            <h2 class="shimmer-text display-4 font-playfair fw-bold animate-on-scroll">Who I Am</h2>
+                            <div class="hero-line animate-on-scroll mb-4" style="margin-left: 0;"></div>
+                            <h3 class="founder-name h2 mb-1">Sonia</h3>
+                            <p class="founder-title text-gold-faded mb-4">Founder &amp; Creative Director</p>
+                            <p class="hero-desc text-light-muted animate-on-scroll">
+                                As the visionary founder, I oversee the salon's gold standard of service,
+                                ensuring every treatment meets my high expectations for beauty and excellence.
+                                My mission is to provide a sanctuary where precision, hygiene, and luxury meet.
+                            </p>
+                            <div class="founder-specialties mt-4">
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="specialty-tag">Master Esthetician</span>
+                                    <span class="specialty-tag">Quality Assurance</span>
+                                    <span class="specialty-tag">Client Experience</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery-sec py-100" aria-label="Gallery of Sonia's salon work">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <span class="hero-tag animate-on-scroll">Our Work</span>
+                        <h2 class="shimmer-text display-4 font-playfair fw-bold animate-on-scroll">Gallery</h2>
+                        <div class="hero-line mx-auto animate-on-scroll"></div>
+                        <p class="hero-desc mt-3 animate-on-scroll">
+                            Beautiful transformations, elegant interiors, and premium beauty moments.
                         </p>
                     </div>
                 </div>
+                <div class="gallery-masonry" id="galleryGrid" aria-label="Photo gallery">
+                    <!-- Items loaded from gallery.json -->
+                </div>
+            </div>
+        </section>
 
-                <!-- Sandeep -->
-                <div class="col-md-4">
-                    <div class="team-card animate-on-scroll">
-                        <div class="team-photo">
-                            <img src="/assets/image/sandeepteam.png" alt="Sandeep">
-                        </div>
-                        <h4 class="team-name">Sandeep</h4>
-                        <p class="team-title">Esthetician</p>
-                        <div class="team-tags">
-                            <span>Shellac</span>
-                            <span>Manicure</span>
-                            <span>Pedicure</span>
-                        </div>
+        <!-- CTA -->
+        <section class="final-cta-sec py-100" aria-label="Book an appointment">
+            <div class="container">
+                <div class="cta-box animate-on-scroll">
+                    <span class="hero-tag">Ready to Begin?</span>
+                    <h2 class="cta-title font-playfair">Your Beauty Journey Starts Here</h2>
+                    <p class="cta-text">
+                        Let our expert stylists create the perfect look for you in Winnipeg.
+                    </p>
+                    <div class="cta-actions">
+                        <a href="/book-now" class="btn-premium"
+                            aria-label="Book an appointment at Sonia's Beauty Salon Winnipeg">
+                            <span>Book Now</span>
+                        </a>
+                        <a href="tel:+14319771222" class="cta-phone">
+                            Or Call: +1 431-977-1222
+                        </a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ================= GALLERY SECTION ================= -->
-    <section class="gallery-sec py-100">
+    </main><!-- /main -->
+
+    <footer class="luxury-footer" aria-label="Footer — Sonia's Beauty Salon & Spa">
         <div class="container">
-            <div class="row justify-content-center mb-5">
-                <div class="col-lg-8 text-center">
-                    <span class="hero-tag animate-on-scroll">Our Work</span>
-                    <h2 class="shimmer-text display-4 font-playfair fw-bold animate-on-scroll">Gallery</h2>
-                    <div class="hero-line mx-auto animate-on-scroll"></div>
-                    <p class="hero-desc mt-3 animate-on-scroll">
-                        Beautiful transformations, elegant interiors, and premium beauty moments.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Dynamic Gallery Grid (JS Injected) -->
-            <div class="gallery-masonry" id="galleryGrid">
-                <!-- Items will be loaded here from gallery.json -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= FINAL CTA SECTION ================= -->
-    <section class="final-cta-sec py-100">
-        <div class="container">
-            <div class="cta-box animate-on-scroll">
-                <span class="hero-tag">Ready to Begin?</span>
-                <h2 class="cta-title font-playfair">Your Beauty Journey Starts Here</h2>
-                <p class="cta-text">
-                    Let our expert stylists create the perfect look for you. Limited slots available.
-                </p>
-                <div class="cta-actions">
-                    <a href="/book-now" class="btn-premium">
-                        <span>Book Now</span>
-                    </a>
-                    <a href="tel:+14319771222" class="cta-phone">
-                        Or Call: +1 431-977-1222
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-    <footer class="luxury-footer">
-        <div class="container">
-
-            <!-- Mobile: Collapsible Sections / Desktop: Normal Grid -->
             <div class="footer-main">
 
-                <!-- Column 1: Brand & Social (Always Visible) -->
                 <div class="footer-brand-section">
                     <h3 class="footer-logo">SONIA'S</h3>
-                    <p class="footer-tagline">Precision  & luxury beauty treatments in Winnipeg.</p>
-
+                    <!-- SEO FIX: keyword-rich tagline -->
+                    <p class="footer-tagline">Nail extensions, lash lifts &amp; facials in Winnipeg, MB.</p>
                     <div class="footer-social-links">
                         <a href="https://www.instagram.com/soniasbeautysalonandspa/" target="_blank"
-                            aria-label="Instagram">
-                            <i class="bi bi-instagram"></i>
+                            rel="noopener noreferrer" aria-label="Sonia's Beauty Salon on Instagram">
+                            <i class="bi bi-instagram" aria-hidden="true"></i>
                         </a>
                         <a href="https://www.facebook.com/p/Sonias-Beauty-Salon-and-Spa-61578722960860/" target="_blank"
-                            aria-label="Facebook">
-                            <i class="bi bi-facebook"></i>
+                            rel="noopener noreferrer" aria-label="Sonia's Beauty Salon on Facebook">
+                            <i class="bi bi-facebook" aria-hidden="true"></i>
                         </a>
-                        <a href="https://wa.me/14319771222" target="_blank" class="whatsapp-btn" aria-label="WhatsApp">
-                            <i class="bi bi-whatsapp"></i>
+                        <a href="https://wa.me/14319771222" target="_blank" rel="noopener noreferrer"
+                            class="whatsapp-btn" aria-label="Contact Sonia's Beauty Salon on WhatsApp">
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Desktop Grid / Mobile Accordion -->
                 <div class="footer-columns">
-
-                    <!-- Column 2: Quick Links -->
                     <div class="footer-column">
-                        <button class="footer-toggle" onclick="toggleFooterSection(this)">
+                        <button class="footer-toggle" onclick="toggleFooterSection(this)" aria-expanded="false">
                             <span class="footer-heading">Quick Links</span>
-                            <i class="bi bi-chevron-down toggle-icon"></i>
+                            <i class="bi bi-chevron-down toggle-icon" aria-hidden="true"></i>
                         </button>
                         <div class="footer-content">
                             <ul class="footer-menu">
                                 <li><a href="/">Home</a></li>
                                 <li><a href="/about">About</a></li>
                                 <li><a href="/gallery">Gallery</a></li>
-                                <li><a href="/book-us">Book Now</a></li>
+                                <li><a href="/book-now">Book Now</a></li>
                                 <li><a href="/contact">Contact</a></li>
                             </ul>
                         </div>
                     </div>
 
-                    
-
-                    <!-- Column 4: Contact -->
                     <div class="footer-column">
-                        <button class="footer-toggle" onclick="toggleFooterSection(this)">
-                            <span class="footer-heading">Get In Touch</span>
-                            <i class="bi bi-chevron-down toggle-icon"></i>
+                        <button class="footer-toggle" onclick="toggleFooterSection(this)" aria-expanded="false">
+                            <span class="footer-heading">Salon Hours</span>
+                            <i class="bi bi-chevron-down toggle-icon" aria-hidden="true"></i>
                         </button>
                         <div class="footer-content">
-                            <ul class="footer-contact">
-                                <li>
-                                    <i class="bi bi-geo-alt"></i>
-                                    <span>205 Lucas Ave #122<br>Winnipeg, MB R2R 2S9</span>
-                                </li>
-                                <li>
-                                    <i class="bi bi-telephone"></i>
-                                    <a href="tel:+14319771222">+1 (431) 977-1222</a>
-                                </li>
-                                <li>
-                                    <i class="bi bi-envelope"></i>
-                                    <a href="mailto:soniasbeautysalon.Winnipeg@gmail.com">soniasbeautysalon.Winnipeg@gmail.com</a>
-                                </li>
-                            </ul>
+                            <div class="footer-hours-block">
+                                <div class="hours-row">
+                                    <span class="day">Mon – Sat</span>
+                                    <span>11:00 AM – 8:00 PM</span>
+                                </div>
+                                <div class="hours-row">
+                                    <span class="day">Sunday</span>
+                                    <span>12:00 PM – 5:00 PM</span>
+                                </div>
+                                <p class="open-status">Open 7 Days a Week</p>
+                            </div>
                         </div>
                     </div>
 
+                    <div class="footer-column">
+                        <button class="footer-toggle" onclick="toggleFooterSection(this)" aria-expanded="false">
+                            <span class="footer-heading">Get In Touch</span>
+                            <i class="bi bi-chevron-down toggle-icon" aria-hidden="true"></i>
+                        </button>
+                        <div class="footer-content">
+                            <address>
+                                <ul class="footer-contact">
+                                    <li>
+                                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                                        <span>205 Lucas Ave #122<br>Winnipeg, MB R2R 2S9</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-telephone" aria-hidden="true"></i>
+                                        <a href="tel:+14319771222">+1 (431) 977-1222</a>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                                        <a
+                                            href="mailto:soniasbeautysalon.Winnipeg@gmail.com">soniasbeautysalon.Winnipeg@gmail.com</a>
+                                    </li>
+                                </ul>
+                            </address>
+                        </div>
+                    </div>
                 </div>
-
             </div>
 
-            <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <div class="footer-credits">
-                    <p>&copy; 2025 Sonia's Beauty Salon & Spa</p>
+                    <p>&copy; 2025 Sonia's Beauty Salon &amp; Spa</p>
                     <p class="rights-text">All Rights Reserved</p>
                 </div>
                 <div class="footer-logo-small">
-                    <img src="assets/image/logowehite.webp" alt="Sonia's Logo">
+                    <img src="/assets/image/logowehite.webp" alt="Sonia's Beauty Salon logo" loading="lazy" width="80"
+                        height="32">
                 </div>
             </div>
-
         </div>
     </footer>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"

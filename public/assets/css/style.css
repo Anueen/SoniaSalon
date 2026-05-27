@@ -1070,9 +1070,6 @@ body {
     line-height: 0;
 }
 
-/* ================================================
-   WHY CHOOSE SONIA'S STYLES
-   ================================================ */
 
 .py-100 {
     padding: 100px 0;
@@ -1084,7 +1081,6 @@ body {
     overflow: hidden;
 }
 
-/* Feature Card Styling */
 .feature-card {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(183, 110, 121, 0.1);
@@ -1101,7 +1097,6 @@ body {
     transform: translateY(-10px);
 }
 
-/* Card Glow Effect on Hover */
 .feature-card::before {
     content: '';
     position: absolute;
@@ -1118,7 +1113,6 @@ body {
     opacity: 1;
 }
 
-/* Icon Styling */
 .feature-icon {
     font-size: 3rem;
     color: var(--rose-gold);
@@ -1131,7 +1125,6 @@ body {
     transform: scale(1.1) rotate(5deg);
 }
 
-/* Text Styling */
 .feature-title {
     font-family: 'Playfair Display', serif;
     font-size: 1.4rem;
@@ -1148,23 +1141,18 @@ body {
     margin-bottom: 0;
 }
 
-/* Responsive Fixes */
 @media (max-width: 991px) {
     .feature-card {
         padding: 40px 20px;
     }
 }
 
-/* ================================================
-   SERVICES PREVIEW SECTION
-   ================================================ */
 
 .services-preview-sec {
     background-color: #050505;
     position: relative;
 }
 
-/* The Split Cards */
 .service-gender-card {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(183, 110, 121, 0.15);
@@ -1180,7 +1168,6 @@ body {
     box-shadow: 0 0 40px rgba(183, 110, 121, 0.1);
 }
 
-/* Subtle corner glow */
 .service-gender-card::before {
     content: '';
     position: absolute;
@@ -1208,7 +1195,6 @@ body {
     text-transform: uppercase;
 }
 
-/* The List Items */
 .service-list {
     display: flex;
     flex-direction: column;
@@ -1262,7 +1248,6 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .service-gender-card {
         padding: 35px 25px;
@@ -1273,9 +1258,6 @@ body {
     }
 }
 
-/* ================================
-   TEAM SECTION
-================================ */
 .team-sec,
 .gallery-sec,
 .faq-sec,
@@ -1364,9 +1346,6 @@ body {
     margin-bottom: 0;
 }
 
-/* ===============================================
-   PREMIUM GALLERY SECTION - MASONRY GRID
-   =============================================== */
 
 .gallery-sec {
     background: #050505;
@@ -1374,7 +1353,109 @@ body {
     overflow: hidden;
 }
 
-/* Masonry Grid Container */
+.bg-black {
+    background-color: #0b0b0b;
+}
+
+.founder-photo-wrapper {
+    position: relative;
+    border-radius: 30px;
+    padding: 10px;
+}
+
+.founder-img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    display: block;
+}
+
+.text-gold {
+    color: #c5a059 !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.text-gold-faded {
+    color: #c5a059;
+    opacity: 0.9;
+    font-style: italic;
+}
+
+.text-light-muted {
+    color: #d1d1d1;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: 30px;
+    right: -10px;
+    background: #c5a059;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    min-width: 120px;
+}
+
+.experience-badge .number {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.experience-badge .text {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.specialty-tag {
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    transition: 0.3s ease;
+}
+
+.specialty-tag:hover {
+    background: #c5a059;
+    border-color: #c5a059;
+}
+
+.btn-luxury-outline {
+    display: inline-block;
+    padding: 14px 35px;
+    border: 1px solid #c5a059;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: all 0.4s;
+}
+
+.btn-luxury-outline:hover {
+    background: #c5a059;
+    color: #000;
+    box-shadow: 0 0 20px rgba(197, 160, 89, 0.3);
+}
+
+.hero-line {
+    height: 2px;
+    width: 60px;
+    background: #c5a059;
+}
+
 .gallery-masonry {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1382,7 +1463,6 @@ body {
     gap: 16px;
 }
 
-/* Gallery Card Base */
 .gallery-card {
     position: relative;
     overflow: hidden;
@@ -1397,7 +1477,6 @@ body {
     transform: translateY(-8px);
 }
 
-/* Different Card Sizes */
 .gallery-square {
     grid-row: span 1;
     grid-column: span 1;
@@ -1413,7 +1492,6 @@ body {
     grid-column: span 2;
 }
 
-/* Image & Video Fill */
 .gallery-card img,
 .gallery-card video {
     width: 100%;
@@ -1429,7 +1507,6 @@ body {
     filter: brightness(0.92) contrast(1.15) saturate(1.1);
 }
 
-/* Premium Overlay */
 .gallery-overlay-new {
     position: absolute;
     inset: 0;
@@ -1448,7 +1525,6 @@ body {
     opacity: 1;
 }
 
-/* Overlay Text */
 .overlay-content {
     position: relative;
     z-index: 2;
@@ -1473,7 +1549,6 @@ body {
     margin: 0;
 }
 
-/* Accent Line (appears on hover) */
 .gallery-card::before {
     content: '';
     position: absolute;
@@ -1492,7 +1567,6 @@ body {
     transform: scaleX(1);
 }
 
-/* Mobile Responsiveness */
 @media (max-width: 768px) {
     .gallery-masonry {
         grid-template-columns: 1fr 1fr;
@@ -1522,9 +1596,6 @@ body {
     }
 }
 
-/* ================================
-   FAQ SECTION
-================================ */
 .faq-accordion .accordion-item {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(183, 110, 121, 0.12);
@@ -1557,9 +1628,6 @@ body {
     background: rgba(255, 255, 255, 0.01);
 }
 
-/* ================================
-   FINAL CTA SECTION
-================================ */
 .cta-box {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
     border: 1px solid rgba(183, 110, 121, 0.18);
@@ -1605,9 +1673,6 @@ body {
     border-color: var(--rose-gold);
 }
 
-/* ================================
-   GENERAL SPACING
-================================ */
 .py-100 {
     padding: 100px 0;
 }
@@ -1641,11 +1706,7 @@ body {
     }
 }
 
-/* ===============================================
-   LUXURY CONTACT PAGE STYLES
-   =============================================== */
 
-/* Hero Section */
 .contact-hero-lux {
     position: relative;
     height: 75vh;
@@ -1700,7 +1761,6 @@ body {
     margin: 0 auto;
 }
 
-/* Contact Cards Section */
 .contact-cards-sec {
     background: #050505;
 }
@@ -1780,7 +1840,6 @@ body {
     border-color: var(--rose-gold);
 }
 
-/* Form + Map Split Section */
 .contact-form-map-sec {
     background: #050505;
 }
@@ -1839,7 +1898,6 @@ body {
     display: block;
 }
 
-/* Mobile Responsive */
 @media (max-width: 991px) {
     .form-wrapper {
         padding: 30px 25px;
@@ -1868,9 +1926,6 @@ body {
     }
 }
 
-/* ================================================
-   LUXURY FOOTER - MOBILE-OPTIMIZED
-   ================================================ */
 
 .luxury-footer {
     background: #080808;
@@ -1878,13 +1933,11 @@ body {
     padding: 50px 0 0;
 }
 
-/* Main Footer Content */
 .footer-main {
     padding-bottom: 30px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* ===== BRAND SECTION (Always Visible) ===== */
 .footer-brand-section {
     margin-bottom: 30px;
 }
@@ -1905,7 +1958,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* Social Links */
 .footer-social-links {
     display: flex;
     gap: 12px;
@@ -1925,6 +1977,95 @@ body {
     text-decoration: none;
 }
 
+
+.custom-lux-accordion {
+    background: transparent;
+}
+
+.custom-lux-accordion .accordion-item {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(183, 110, 121, 0.1) !important;
+    margin-bottom: 20px;
+    border-radius: 0 !important;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.custom-lux-accordion .accordion-item:hover {
+    border-color: rgba(183, 110, 121, 0.4) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.custom-lux-accordion .accordion-button {
+    background: transparent !important;
+    color: var(--white) !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    padding: 30px;
+    box-shadow: none !important;
+    border: none;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.custom-lux-accordion .accordion-button:not(.collapsed) {
+    color: var(--rose-gold) !important;
+}
+
+.q-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    color: var(--rose-gold);
+    margin-right: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0.6;
+}
+
+.custom-lux-accordion .accordion-button::after {
+    background-image: none !important;
+    content: '+';
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--rose-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s ease;
+}
+
+.custom-lux-accordion .accordion-button:not(.collapsed)::after {
+    transform: rotate(45deg);
+    color: var(--white);
+}
+
+.custom-lux-accordion .accordion-body {
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--gray-text);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.8;
+    padding: 0 30px 40px 75px;
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    .custom-lux-accordion .accordion-button {
+        padding: 20px;
+        font-size: 1.05rem;
+    }
+
+    .custom-lux-accordion .accordion-body {
+        padding: 0 20px 30px 20px;
+        font-size: 0.95rem;
+    }
+
+    .q-number {
+        margin-right: 10px;
+    }
+}
+
 .footer-social-links a:hover,
 .footer-social-links a:active {
     background: var(--rose-gold);
@@ -1941,7 +2082,6 @@ body {
     background: #20ba5a !important;
 }
 
-/* ===== FOOTER COLUMNS (Mobile Accordion) ===== */
 .footer-columns {
     display: flex;
     flex-direction: column;
@@ -1952,7 +2092,6 @@ body {
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Toggle Button (Mobile Only) */
 .footer-toggle {
     width: 100%;
     display: flex;
@@ -1982,7 +2121,6 @@ body {
     transform: rotate(180deg);
 }
 
-/* Collapsible Content */
 .footer-content {
     max-height: 0;
     overflow: hidden;
@@ -1991,11 +2129,9 @@ body {
 
 .footer-column.open .footer-content {
     max-height: 500px;
-    /* Large enough for content */
     padding-bottom: 20px;
 }
 
-/* Menu Styles */
 .footer-menu {
     list-style: none;
     padding: 0;
@@ -2020,7 +2156,6 @@ body {
     padding-left: 8px;
 }
 
-/* Working Hours */
 .footer-hours-block {
     color: var(--gray-text);
 }
@@ -2046,7 +2181,6 @@ body {
     font-weight: 500;
 }
 
-/* Contact List */
 .footer-contact {
     list-style: none;
     padding: 0;
@@ -2081,7 +2215,6 @@ body {
     color: var(--rose-gold);
 }
 
-/* ===== FOOTER BOTTOM ===== */
 .footer-bottom {
     display: flex;
     flex-direction: column;
@@ -2113,7 +2246,6 @@ body {
     opacity: 0.7;
 }
 
-/* ===== DESKTOP STYLES (992px and up) ===== */
 @media (min-width: 992px) {
     .luxury-footer {
         padding: 70px 0 0;
@@ -2140,7 +2272,6 @@ body {
         border-bottom: none;
     }
 
-    /* Disable accordion on desktop */
     .footer-toggle {
         pointer-events: none;
         cursor: default;
@@ -2176,7 +2307,6 @@ body {
     }
 }
 
-/* ===== TABLET PORTRAIT (768px - 991px) ===== */
 @media (min-width: 768px) and (max-width: 991px) {
     .footer-social-links a {
         width: 44px;
@@ -2188,7 +2318,6 @@ body {
     }
 }
 
-/* ===== SMALL MOBILE (max 480px) ===== */
 @media (max-width: 480px) {
     .luxury-footer {
         padding: 40px 0 0;
@@ -2218,12 +2347,66 @@ body {
     }
 }
 
+@media (min-width: 992px) {
+    .footer-columns {
+        align-items: start;
+    }
 
-/* ================================================
-   ABOUT PAGE - LUXURY REDESIGN
-   ================================================ */
+    .footer-content {
+        display: block !important;
+    }
+}
 
-/* ===== HERO SECTION ===== */
+
+.service-image-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 350px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.img-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.service-image-card:hover img {
+    transform: scale(1.1);
+}
+
+.img-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    color: #fff;
+    text-align: center;
+}
+
+.img-caption h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.img-caption span {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #c5a47e;
+}
+
+
 .about-hero-lux {
     position: relative;
     height: 90vh;
@@ -2278,7 +2461,6 @@ body {
     margin: 0 auto;
 }
 
-/* ===== WELCOME SECTION ===== */
 .welcome-minimal {
     background: #050505;
 }
@@ -2291,7 +2473,6 @@ body {
     margin: 0 auto;
 }
 
-/* ===== STORY & VALUES ===== */
 .story-values-sec {
     background: #050505;
 }
@@ -2345,7 +2526,6 @@ body {
     margin: 0;
 }
 
-/* ===== STATS SECTION ===== */
 .stats-sec {
     background: rgba(183, 110, 121, 0.03);
     border-top: 1px solid rgba(183, 110, 121, 0.1);
@@ -2370,7 +2550,6 @@ body {
     letter-spacing: 2px;
 }
 
-/* ===== TEAM PREVIEW ===== */
 .team-preview-sec {
     background: #050505;
 }
@@ -2418,7 +2597,6 @@ body {
     margin: 0;
 }
 
-/* ===== FINAL CTA ===== */
 .about-cta-sec {
     position: relative;
     padding: 120px 0;
@@ -2458,7 +2636,6 @@ body {
     flex-wrap: wrap;
 }
 
-/* ===== MOBILE RESPONSIVE ===== */
 @media (max-width: 991px) {
     .about-hero-lux {
         height: 75vh;
@@ -2528,9 +2705,7 @@ body {
         gap: 15px;
     }
 }
-/* ===============================================
-   GALLERY PAGE HERO
-   =============================================== */
+
 .gallery-hero-lux {
     position: relative;
     min-height: 75vh;
@@ -2557,9 +2732,6 @@ body {
     z-index: 2;
 }
 
-/* ===============================================
-   GALLERY ITEMS - NO HOVER DEPENDENCY
-   =============================================== */
 .gallery-card {
     position: relative;
     overflow: hidden;
@@ -2625,9 +2797,6 @@ body {
     letter-spacing: 2.5px;
 }
 
-/* ===============================================
-   LUXURY LIGHTBOX
-   =============================================== */
 .lightbox {
     position: fixed;
     inset: 0;
@@ -2753,9 +2922,6 @@ body {
     transform: translateY(-50%) scale(1.06);
 }
 
-/* ===============================================
-   MOBILE
-   =============================================== */
 @media (max-width: 768px) {
     .gallery-hero-lux {
         min-height: 60vh;

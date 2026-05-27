@@ -1,6 +1,6 @@
 /**
- * SONIA'S SALON & SPA - FRONTEND BOOKING LOGIC (STAFF BUG FIXED)
- * Fixes: No auto-fetch on calendar load, proper staff handling
+ * SONIA'S SALON & SPA - FRONTEND BOOKING LOGIC (FULL FIX)
+ * Fixes: Timezone issues, proper staff handling, availability fetch
  */
 
 // ==================== CONFIGURATION ====================
@@ -17,7 +17,8 @@ let currentStep = 1;
 let availableSlots = [];
 let stripeInitialized = false;
 let isFetchingSlots = false;
-let isSubmittingBooking = false;  // ← PREVENT DOUBLE SUBMISSION
+let isSubmittingBooking = false;
+let availabilityCache = {};
 
 // ==================== INITIALIZATION ====================
 async function init() {
@@ -141,6 +142,7 @@ function selectServiceAndShowStaff(enc, price, duration, encCategory) {
     const idx = cart.findIndex(i => i.name === name);
     if (idx > -1) {
         cart.splice(idx, 1);
+        availabilityCache = {};  // cart changed — invalidate cached slots
         updateCartUI();
         renderServices(category);
         return;
@@ -148,7 +150,6 @@ function selectServiceAndShowStaff(enc, price, duration, encCategory) {
 
     showStaffPickerModal(name, price, duration, category);
 }
-
 function showStaffPickerModal(serviceName, price, duration, category) {
     const eligible = allStaff.filter(s => canStaffHandle(s.expertise, serviceName));
 
@@ -185,7 +186,6 @@ function showStaffPickerModal(serviceName, price, duration, category) {
         const tags = parseStaffTags(s.expertise);
         const avatarUrl = s.avatarurl || s.avatar || '';
 
-        // FIX: Use data attributes instead of onclick with embedded staff name
         return `
                         <div class="staff-card-lux" 
                             data-service-name="${encodeURIComponent(serviceName)}"
@@ -223,7 +223,6 @@ function showStaffPickerModal(serviceName, price, duration, category) {
     document.body.style.overflow = 'hidden';
 }
 
-// FIX: New function to handle staff selection from data attributes
 function confirmStaffSelectionFromCard(el) {
     const serviceName = decodeURIComponent(el.getAttribute('data-service-name'));
     const price = parseFloat(el.getAttribute('data-price'));
@@ -261,7 +260,7 @@ function confirmStaffSelection(encName, price, duration, encCategory, staffName,
         staff: staffName || null,
         category: category
     });
-
+    availabilityCache = {};  // cart changed — invalidate cached slots
     console.log('✓ Service added to cart:', {
         name: name,
         staff: staffName || 'Any Available',
@@ -319,58 +318,97 @@ function canStaffHandle(expertise, serviceName) {
         exp.includes(srvLower);
 }
 
-// ==================== CALENDAR (STEP 2) ====================
 function generateCalendar() {
+    // ── Set selectedDate FIRST before anything else ──
+    if (!selectedDate) {
+        const today = new Date();
+        selectedDate = `${today.getFullYear()}-${
+            String(today.getMonth() + 1).padStart(2, '0')}-${
+            String(today.getDate()).padStart(2, '0')}`;
+    }
+
     const cal = document.getElementById('calendarDays');
     if (!cal) return;
 
     const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
+        'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
     let html = '';
 
     for (let i = 0; i < 14; i++) {
         const d = new Date();
         d.setDate(d.getDate() + i);
-        const ds = d.toDateString();
-        const isSelected = ds === selectedDate || (i === 0 && !selectedDate);
-
+        const isoDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         html += `
-                <div class="calendar-day ${isSelected ? 'selected' : ''}" 
-                    onclick="selectDate('${ds}', this)">
-                    <span class="day-name">${days[d.getDay()]}</span>
-                    <span class="day-number">${d.getDate()}</span>
-                    <span class="day-month">${months[d.getMonth()]}</span>
-                </div>`;
+            <div class="calendar-day ${i === 0 ? 'selected' : ''}"
+                onclick="selectDate('${isoDate}', this)">
+                <span class="day-name">${days[d.getDay()]}</span>
+                <span class="day-number">${d.getDate()}</span>
+                <span class="day-month">${months[d.getMonth()]}</span>
+            </div>`;
     }
 
     cal.innerHTML = html;
 
-    if (!selectedDate) {
-        selectedDate = new Date().toDateString();
+    // ── Update date display ──
+    const displayEl = document.getElementById('selectedDateDisplay');
+    if (displayEl) {
+        displayEl.textContent = new Date(selectedDate + 'T12:00:00')
+            .toLocaleDateString('en-US', {
+                weekday: 'long', year: 'numeric',
+                month: 'long', day: 'numeric'
+            });
     }
 
-    // FIX: DO NOT auto-fetch here!
-    // Only fetch when user actually clicks a date
-    // The initial calendar load should show empty slots
+    // ── DECLARE timeSlotsGrid BEFORE using it ──
     const timeSlotsGrid = document.getElementById('timeSlots');
-    if (timeSlotsGrid) {
-        timeSlotsGrid.innerHTML = '<div class="text-center p-4 text-muted"><i class="bi bi-arrow-left"></i> Select a date to see available times</div>';
+
+    if (cart.length > 0) {
+        if (timeSlotsGrid) {
+            timeSlotsGrid.innerHTML = `
+                <div class="slots-loading">
+                    <div class="slot-skeleton"></div>
+                    <div class="slot-skeleton"></div>
+                    <div class="slot-skeleton"></div>
+                    <div class="slot-skeleton"></div>
+                </div>`;
+        }
+        fetchAvailableSlots(selectedDate);
+    } else {
+        if (timeSlotsGrid) {
+            timeSlotsGrid.innerHTML = `
+                <div class="text-center p-4 text-muted">
+                    <i class="bi bi-bag"></i> Add services first, then select a date
+                </div>`;
+        }
     }
 }
-
 // ==================== FIX: Only fetch when user clicks date ====================
 async function selectDate(ds, el) {
-    console.log('📅 Selected date:', ds);
-
     selectedDate = ds;
+
     selectedTime = null;
 
     document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
     el.classList.add('selected');
 
+    const displayEl = document.getElementById('selectedDateDisplay');
+    if (displayEl) {
+        displayEl.textContent = new Date(selectedDate + 'T12:00:00').toLocaleDateString('en-US', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+    }
+
     const timeSlotsGrid = document.getElementById('timeSlots');
     if (timeSlotsGrid) {
-        timeSlotsGrid.innerHTML = '<div class="text-center p-4"><i class="bi bi-hourglass-split"></i> Loading available times...</div>';
+        timeSlotsGrid.innerHTML = `
+<div class="slots-loading">
+    <div class="slot-skeleton"></div>
+    <div class="slot-skeleton"></div>
+    <div class="slot-skeleton"></div>
+    <div class="slot-skeleton"></div>
+</div>
+`;
     }
 
     if (isFetchingSlots) {
@@ -383,111 +421,129 @@ async function selectDate(ds, el) {
         console.log(`  [${i}] ${item.name} - Staff: ${item.staff || 'Any Available'}`);
     });
 
-    await fetchAvailableSlots(ds);
+    await fetchAvailableSlots(selectedDate);
     updateActionButtons();
 }
 
 // ==================== FIX: Proper staff parameter handling ====================
 async function fetchAvailableSlots(dateString) {
     if (isFetchingSlots) {
-        console.warn('⚠️ Already fetching slots, skipping');
+        console.warn('Already fetching slots, skipping');
         return;
     }
 
     isFetchingSlots = true;
 
+    const timeSlotsGrid = document.getElementById('timeSlots');
+
     try {
-        console.log('🔄 Fetching availability for:', dateString);
-
-        // Format date properly
-        const dateObj = new Date(dateString);
-        const year = dateObj.getFullYear();
-        const month = String(dateObj.getMonth() + 1).padStart(2, '0');
-        const day = String(dateObj.getDate()).padStart(2, '0');
-        const formattedDate = `${year}-${month}-${day}`;
-
-        console.log('📍 Formatted date:', formattedDate);
-
-        // FIX: Check if all services have the same staff
-        const staffList = cart.map(item => item.staff || 'Any Available');
-        const uniqueStaff = [...new Set(staffList)];
-
-        console.log('👥 Unique staff in cart:', uniqueStaff);
-
-        // If mixed staff, use empty string for "Any Available"
-        let staff = '';
-        if (uniqueStaff.length === 1 && uniqueStaff[0] !== 'Any Available') {
-            staff = uniqueStaff[0];
-            console.log('👤 Using specific staff:', staff);
-        } else if (uniqueStaff.length > 1) {
-            console.warn('⚠️ Warning: Mixed staff in cart, using "Any Available" instead');
-            staff = '';
-        } else {
-            console.log('👥 Using "Any Available Specialist"');
-            staff = '';
-        }
+        console.log('Fetching availability for:', dateString);
 
         const totalDuration = cart.reduce((sum, item) => sum + parseInt(item.duration || 0), 0);
-        console.log('⏱️ Total duration:', totalDuration, 'minutes');
 
-        const url = `${API_URL}?action=getAvailability&date=${encodeURIComponent(formattedDate)}&staff=${encodeURIComponent(staff)}&duration=${totalDuration}`;
+        // Split cart items into: named staff vs "Any Available"
+        const specificStaff = [...new Set(
+            cart
+                .map(item => item.staff)
+                .filter(s => s && s.trim() !== '' && s !== 'Any Available')
+        )];
 
-        console.log('🌐 API URL:', url);
+        const hasAnyAvailable = cart.some(
+            item => !item.staff || item.staff.trim() === '' || item.staff === 'Any Available'
+        );
 
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000);
+        console.log('Specific staff in cart:', specificStaff);
+        console.log('Has Any Available item:', hasAnyAvailable);
+        console.log('Total duration:', totalDuration, 'mins');
 
-        const response = await fetch(url, { signal: controller.signal });
-        clearTimeout(timeoutId);
-
-        if (!response.ok) {
-            throw new Error(`API returned status ${response.status}: ${response.statusText}`);
+        // Cache key
+        const cacheKey = `${dateString}_${specificStaff.sort().join('_')}_any${hasAnyAvailable}_${totalDuration}`;
+        if (availabilityCache[cacheKey]) {
+            console.log('Using cached availability');
+            availableSlots = availabilityCache[cacheKey];
+            renderTimeSlots();
+            isFetchingSlots = false;
+            return;
         }
 
-        const data = await response.json();
+        // Helper: fetch slots for one staff member from backend
+        const fetchForStaff = async (staffName) => {
+            const url = `${API_URL}?action=getAvailability&date=${encodeURIComponent(dateString)}&staff=${encodeURIComponent(staffName)}&duration=${totalDuration}`;
+            console.log('Fetching:', url);
 
-        console.log('📦 API Response:', data);
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
 
-        if (!data || typeof data !== 'object') {
-            throw new Error('Invalid API response format');
+            const response = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+            clearTimeout(timeoutId);
+
+            if (!response.ok) throw new Error(`API error ${response.status}`);
+
+            const data = await response.json();
+            if (data.error) throw new Error(data.error);
+
+            return Array.isArray(data.slots) ? data.slots : [];
+        };
+
+        let slots = [];
+
+        if (specificStaff.length === 0 && hasAnyAvailable) {
+            // ── Case 1: All items are "Any Available" ──────────────────────────
+            // Fetch once — backend already unions all staff for us
+            console.log('Case 1: pure Any Available');
+            slots = await fetchForStaff('Any Available');
+
+        } else if (specificStaff.length > 0 && !hasAnyAvailable) {
+            // ── Case 2: All items have a named staff ───────────────────────────
+            // Intersect: only keep slots that work for every named staff member
+            console.log('Case 2: named staff only, intersecting', specificStaff);
+            const results = await Promise.all(specificStaff.map(fetchForStaff));
+            slots = results.reduce((intersection, staffSlots) =>
+                intersection.filter(slot => staffSlots.includes(slot))
+            );
+
+        } else {
+            // ── Case 3: Mixed — some named, some Any Available ─────────────────
+            // Only intersect the named staff calendars.
+            // "Any Available" items don't constrain a specific calendar,
+            // so we ignore them in the intersection.
+            console.log('Case 3: mixed cart, intersecting named staff only', specificStaff);
+            const results = await Promise.all(specificStaff.map(fetchForStaff));
+            slots = results.reduce((intersection, staffSlots) =>
+                intersection.filter(slot => staffSlots.includes(slot))
+            );
         }
 
-        if (data.error) {
-            throw new Error(`Backend error: ${data.error}`);
-        }
+        availableSlots = slots;
+        availabilityCache[cacheKey] = slots;
 
-        availableSlots = Array.isArray(data.slots) ? data.slots : [];
-
-        console.log(`✓ Found ${availableSlots.length} available slots`);
-
+        console.log(`Found ${availableSlots.length} available slots`);
         if (availableSlots.length > 0) {
-            console.log('Available times:', availableSlots.join(', '));
+            console.log('Times:', availableSlots.join(', '));
         }
 
         renderTimeSlots();
 
     } catch (error) {
-        console.error('❌ Error fetching availability:', error);
+        console.error('Error fetching availability:', error);
 
-        const timeSlotsGrid = document.getElementById('timeSlots');
         if (timeSlotsGrid) {
             timeSlotsGrid.innerHTML = `
-                <div class="alert alert-danger" role="alert" style="padding: 15px; border-radius: 8px;">
+                <div class="alert alert-danger" style="padding:15px; border-radius:8px;">
                     <i class="bi bi-exclamation-circle"></i>
                     <strong>Unable to load availability</strong><br>
                     <small>${error.message}</small><br>
-                    <small style="color: #666; margin-top: 8px; display: block;">
-                        Please try again or call us at <strong>(555) 123-4567</strong>
+                    <small style="color:#666; margin-top:8px; display:block;">
+                        Please try again or call us at <strong>(431) 977-1222</strong>
                     </small>
-                </div>
-            `;
+                </div>`;
         }
 
         availableSlots = [];
 
     } finally {
         isFetchingSlots = false;
-        console.log('✓ Fetch completed');
+        console.log('Fetch complete');
     }
 }
 
@@ -500,7 +556,7 @@ function renderTimeSlots() {
     <div class="no-availability-box">
         <i class="bi bi-calendar-x"></i>
         <p>No available slots found.</p>
-        <small>Please try a different date or call us at (555) 123-4567</small>
+        <small>Please try a different date or call us at (431) 977-1222</small>
     </div>`;
         return;
     }
@@ -519,7 +575,10 @@ function renderTimeSlots() {
             ${renderTimeGroup('Afternoon', afternoon)}
             ${renderTimeGroup('Evening', evening)}
         `;
+
 }
+
+
 
 function renderTimeGroup(title, slots) {
     return `
@@ -558,7 +617,7 @@ function renderStep3Summary() {
     const deadlineEl = document.getElementById('cancelDeadline');
 
     if (dateEl && selectedDate) {
-        const d = new Date(selectedDate);
+        const d = new Date(selectedDate + 'T12:00:00');
         dateEl.textContent = d.toLocaleDateString('en-US', {
             weekday: 'long',
             year: 'numeric',
@@ -572,14 +631,26 @@ function renderStep3Summary() {
     }
 
     if (deadlineEl && selectedDate && selectedTime) {
-        const d = new Date(selectedDate);
-        d.setDate(d.getDate() - 1);
-        deadlineEl.textContent = `${d.toLocaleDateString('en-US', {
+        // Parse the actual appointment time to compute a precise 24-hour deadline
+        const [timePart, modifier] = selectedTime.split(' ');
+        let [hours, minutes] = timePart.split(':').map(Number);
+        if (modifier === 'PM' && hours !== 12) hours += 12;
+        if (modifier === 'AM' && hours === 12) hours = 0;
+
+        const apptDateTime = new Date(selectedDate + 'T12:00:00');
+        apptDateTime.setHours(hours, minutes, 0, 0);
+
+        const deadline = new Date(apptDateTime.getTime() - 24 * 60 * 60 * 1000);
+
+        deadlineEl.textContent = deadline.toLocaleDateString('en-US', {
             month: 'long',
             day: 'numeric'
-        })}, ${selectedTime}`;
+        }) + ', ' + deadline.toLocaleTimeString('en-US', {
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+        });
     }
-
     if (container) {
         container.innerHTML = cart.map(item => `
                     <div class="summary-line">
@@ -591,15 +662,14 @@ function renderStep3Summary() {
                     </div>
                 `).join('');
     }
-
     const subtotal = cart.reduce((s, i) => s + parseFloat(i.price), 0);
-    const tax = subtotal * 0;
-    const total = subtotal + tax;
 
+    const gst = subtotal * 0.05;
+    const total = subtotal + gst;
     updateEl('step3Subtotal', `CA$${subtotal.toFixed(2)}`);
+    updateEl('step3GST', `CA$${gst.toFixed(2)}`);
     updateEl('step3Total', `CA$${total.toFixed(2)}`);
     updateEl('step3DueAtAppt', `CA$${total.toFixed(2)}`);
-
     checkPaymentRequirement(total);
 }
 
@@ -624,14 +694,15 @@ function checkPaymentRequirement(total) {
 // ==================== CART UI ====================
 function updateCartUI() {
     const subtotal = cart.reduce((s, i) => s + parseFloat(i.price), 0);
-    const tax = subtotal * 0;
-    const total = subtotal + tax;
+
+    const gst = subtotal * 0.05;
+    const total = subtotal + gst;
     const totalDur = cart.reduce((s, i) => s + parseInt(i.duration), 0);
 
     const fmt = v => `CA$${v.toFixed(2)}`;
 
     updateEl('subtotal', fmt(subtotal));
-    updateEl('tax', fmt(tax));
+    updateEl('gst', fmt(gst));
     updateEl('total', fmt(total));
     updateEl('durationBadge', `<i class="bi bi-clock"></i> ${formatDuration(totalDur)}`);
     updateEl('mobileTotal', fmt(total));
@@ -713,7 +784,7 @@ function goToStep(n) {
         d.classList.toggle('active', i < n);
     });
 
-    if (n === 2) {
+    if (n === 2 && !document.querySelector('.calendar-day')) {
         generateCalendar();
     }
     if (n === 3) {
@@ -827,13 +898,16 @@ async function getPaymentToken() {
 }
 
 // ==================== BOOKING SUBMISSION ====================
+
 async function submitBooking() {
     const btn = document.getElementById('step3BookBtn');
     if (!btn) return;
 
-    if (btn.disabled) return;
-
     btn.disabled = true;
+    if (isSubmittingBooking) return;
+    isSubmittingBooking = true;
+    btn.style.opacity = '0.7';
+    btn.style.pointerEvents = 'none';
     btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Processing...';
 
     try {
@@ -841,14 +915,13 @@ async function submitBooking() {
         const fd = new FormData(form);
 
         const subtotal = cart.reduce((s, i) => s + parseFloat(i.price), 0);
-        const tax = subtotal * 0;
-        const total = subtotal + tax;
+        const gst = subtotal * 0.05;
+        const total = subtotal + gst;
         const totalDuration = cart.reduce((s, i) => s + parseInt(i.duration), 0);
 
         let paymentInfo = null;
         if (total >= DEPOSIT_THRESHOLD) {
             paymentInfo = await getPaymentToken();
-
             if (!paymentInfo) {
                 throw new Error('Payment authorization required for bookings over CA$' + DEPOSIT_THRESHOLD);
             }
@@ -881,10 +954,14 @@ async function submitBooking() {
         });
 
         const result = await response.json();
-
         console.log('📥 Booking response:', result);
 
         if (result.status === 'success') {
+            // ✅ DISABLE THE BOOKED TIME SLOT
+
+            // 💾 OPTIONAL: Save to localStorage for persistence
+
+            availabilityCache = {};
             showSuccessModal({
                 bookingId: result.bookingId,
                 email: payload.email,
@@ -902,11 +979,59 @@ async function submitBooking() {
 
     } catch (error) {
         console.error('❌ Booking submission error:', error);
-        showErrorNotification(error.message || 'Something went wrong. Please try again or call us at (555) 123-4567');
+        showErrorNotification(error.message || 'Something went wrong. Please try again.');
         btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
         btn.textContent = 'Book Appointment';
+    } finally {
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+        isSubmittingBooking = false;
     }
 }
+function disableTimeSlot(timeSlot) {
+    if (!timeSlot) return;
+
+    const timeSlots = document.querySelectorAll('.time-slot');
+
+    timeSlots.forEach(slot => {
+        const slotText = slot.textContent.trim();
+
+        if (slotText === timeSlot) {
+            // Mark as disabled
+            slot.disabled = true;
+            slot.classList.add('disabled');
+
+            // Apply blur/visual disabled state
+            slot.style.opacity = '0.4';
+            slot.style.pointerEvents = 'none';
+            slot.style.cursor = 'not-allowed';
+            slot.style.filter = 'blur(0.5px)';
+            slot.style.background = 'var(--gray-200)';
+            slot.style.color = 'var(--gray-400)';
+
+            // Add a small icon or text to indicate booked
+            const bookedLabel = document.createElement('small');
+            bookedLabel.className = 'booked-label';
+            bookedLabel.textContent = 'BOOKED';
+            bookedLabel.style.display = 'block';
+            bookedLabel.style.fontSize = '0.65rem';
+            bookedLabel.style.marginTop = '2px';
+            bookedLabel.style.fontWeight = '700';
+            bookedLabel.style.letterSpacing = '0.5px';
+
+            slot.appendChild(bookedLabel);
+
+            console.log('✓ Time slot disabled:', timeSlot);
+        }
+    });
+}
+
+
+// ==================== ALTERNATIVE: PERSIST DISABLED SLOTS ====================
+// If you want to keep disabled slots across page refreshes, use localStorage:
+
 
 function getMainStaff() {
     if (cart.length === 0) return 'Any Available';
@@ -930,13 +1055,14 @@ function showSuccessModal(data) {
     updateEl('confirmEmail', data.email);
 
     if (data.date) {
-        const d = new Date(data.date);
+        const d = new Date(data.date + 'T12:00:00');
         updateEl('confirmDate', d.toLocaleDateString('en-US', {
             weekday: 'long',
             year: 'numeric',
             month: 'long',
             day: 'numeric'
         }));
+
     }
 
     updateEl('confirmTime', data.time || '');
@@ -947,11 +1073,31 @@ function showSuccessModal(data) {
 }
 
 function closeSuccessModal() {
-    window.location.reload();
+    window.location.href = '/';
 }
 
 function showErrorNotification(message) {
-    alert(message);
+    const div = document.createElement('div');
+    div.className = 'booking-error-toast';
+    div.innerHTML = `
+        <i class="bi bi-exclamation-circle"></i>
+        <span>${message}</span>
+    `;
+
+    document.body.appendChild(div);
+
+    setTimeout(() => {
+        div.classList.add('show');
+    }, 10);
+
+    setTimeout(() => {
+        div.classList.remove('show');
+
+        setTimeout(() => {
+            div.remove();
+        }, 300);
+
+    }, 4000);
 }
 
 // ==================== UTILITY FUNCTIONS ====================
@@ -982,16 +1128,23 @@ function formatDuration(mins) {
 function parseDurationToMinutes(dur) {
     if (!dur) return 0;
 
-    const str = String(dur).toLowerCase();
+    const str = String(dur).toLowerCase().trim();
+
+    // Already a plain number (e.g. "45" meaning 45 minutes)
+    if (/^\d+$/.test(str)) return parseInt(str);
+
     let mins = 0;
 
-    const hrs = str.match(/(\d+)\s*h/);
-    const ms = str.match(/(\d+)\s*m/);
-
+    // Match hours: "1h", "1 hr", "1 hour", "1 hours"
+    const hrs = str.match(/(\d+)\s*h(?:r|rs|our|ours)?/);
     if (hrs) mins += parseInt(hrs[1]) * 60;
+
+    // Match minutes: "30m", "30 min", "30 mins", "30 minute", "30 minutes"
+    // Use word boundary to avoid matching the 'm' in '1h30m' twice
+    const ms = str.match(/(\d+)\s*m(?:in|ins|inute|inutes)?(?!\s*h)/);
     if (ms) mins += parseInt(ms[1]);
 
-    return mins || parseInt(str) || 0;
+    return mins || 0;
 }
 
 function escapeHtml(str) {
@@ -1004,8 +1157,12 @@ function escapeHtml(str) {
 
 function toggleMobileDrawer() {
     const drawer = document.getElementById('mobileDrawer');
+    const backdrop = document.getElementById('mobileDrawerBackdrop');
     if (drawer) {
         drawer.classList.toggle('open');
+    }
+    if (backdrop) {
+        backdrop.classList.toggle('open');
     }
 }
 
